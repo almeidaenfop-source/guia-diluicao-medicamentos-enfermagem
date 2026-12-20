@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Guia de Diluição de Medicamentos para Enfermagem — Instrutor Almeida</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--txt:#16264a;--mut:#4a5a78;--line:#d5dbe8;--navy:#16264a;--navy2:#1d3a6e;--red:#c0272d;--amber:#e8a24a;--teal:#2a7f9e;--ok:#177245;--warnbg:#fdf0e2;--redbg:#fdecec;--okbg:#e6f4ec;--chip:#e8edf6}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#16223d;--txt:#eef2fa;--mut:#aab8d4;--line:#2c3c5e;--warnbg:#3a2a16;--redbg:#3d1a1c;--okbg:#173527;--chip:#22335a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:44px;font:inherit}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 18px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header .wrap{padding:0}
+.kicker{color:var(--amber);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+h1{margin:.2em 0 .25em;font-size:clamp(1.55rem,5vw,2.4rem);line-height:1.12}
+header p{margin:0;color:#dbe4f5;max-width:46em}
+.alert{margin:14px 0;padding:13px 15px;border-radius:14px;background:var(--redbg);border:2px solid var(--red);font-weight:650}
+.alert b{color:var(--red)}
+@media(prefers-color-scheme:dark){.alert b{color:#ff9a9e}}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);padding:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:2px solid transparent;background:#24365e;color:#fff;border-radius:999px;padding:8px 14px;font-weight:750;cursor:pointer}
+nav button.on{background:var(--amber);color:#16264a}
+nav button.red{background:var(--red)}
+nav button.red.on{background:#fff;color:var(--red);border-color:var(--red)}
+section{display:none;padding:18px 0 34px}
+section.on{display:block}
+h2{font-size:1.5rem;margin:.1em 0 .35em}
+h3{margin:1.2em 0 .4em}
+.lead{color:var(--mut);margin-top:0}
+.search{width:100%;padding:13px 15px;border:2px solid var(--navy2);border-radius:14px;background:var(--card);color:var(--txt);font-size:1.08rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters button{border:1.5px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff}
+.count{color:var(--mut);font-weight:700;margin:8px 0}
+details.drug{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.drug summary{cursor:pointer;padding:14px 16px;font-weight:850;font-size:1.12rem;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:52px}
+details.drug summary::-webkit-details-marker{display:none}
+details.drug summary:after{content:"▸ abrir";margin-left:auto;color:var(--teal);font-size:.85rem;font-weight:800}
+details.drug[open] summary:after{content:"▾ fechar"}
+details.drug[open]{border-color:var(--navy2)}
+.badge{white-space:nowrap;font-size:.68rem;font-weight:900;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--mut);text-transform:uppercase}
+.badge.mav{background:var(--red);color:#fff}
+.badge.parada{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+@media(prefers-color-scheme:dark){.badge.parada{color:#ff9a9e}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.cell{padding:11px 16px;border-bottom:1px solid var(--line)}
+.cell:nth-child(odd){border-right:1px solid var(--line)}
+.cell .k{display:block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.cell.full{grid-column:1/-1;border-right:0;background:var(--warnbg)}
+.cell.full .k{color:#9a5b12}
+@media(prefers-color-scheme:dark){.cell.full .k{color:var(--amber)}}
+.yes{color:var(--red);font-weight:900}.no{color:var(--ok);font-weight:900}
+@media(prefers-color-scheme:dark){.yes{color:#ff9a9e}.no{color:#6fd598}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card.red{border-color:var(--red);background:var(--redbg)}
+.big{font-size:1.35rem;font-weight:900;line-height:1.25}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}
+th{background:var(--navy);color:#fff}
+tr:last-child td{border-bottom:0}
+.calc label{display:block;font-weight:750;margin:10px 0 4px}
+.calc input,.calc select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt)}
+.result{margin-top:14px;padding:14px;border-radius:14px;background:var(--okbg);border:1.5px solid var(--ok);font-size:1.12rem;font-weight:800;min-height:54px}
+.result small{display:block;font-weight:600;color:var(--mut);font-size:.85rem;margin-top:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul.tight{margin:.3em 0;padding-left:1.25em}ul.tight li{margin:.35em 0}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.letters button{min-width:40px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-weight:850;cursor:pointer}
+.letters button.on{background:var(--amber);color:#16264a}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:7px;border:1px solid rgba(0,0,0,.25)}
+footer{padding:22px 0 40px;color:var(--mut);font-size:.92rem}
+footer li{margin:.45em 0;word-break:break-word}
+a{color:var(--teal);font-weight:700}
+@media(max-width:640px){.grid,.cols{grid-template-columns:1fr}.cell:nth-child(odd){border-right:0}body{font-size:16.5px}th,td{padding:8px 7px;font-size:.9rem}}
+
+/* interatividade: áreas, grade de drogas e ficha */
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.area-card{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;min-height:92px;width:100%}
+.area-card:active{transform:scale(.99)}
+.area-card .ic{flex:0 0 52px;height:52px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.area-card.red{border-color:var(--red)} .area-card.red .ic{background:var(--red)}
+.area-card b{display:block;font-size:1.18rem;line-height:1.15}
+.area-card span{color:var(--mut);font-size:.92rem;line-height:1.3;display:block;margin-top:3px}
+.drug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:12px 0 6px}
+.drug-btn{text-align:left;background:var(--card);color:var(--txt);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;min-height:74px;width:100%}
+.drug-btn:active{transform:scale(.99)}
+.drug-btn b{display:block;font-size:1.04rem;line-height:1.2}
+.drug-btn small{color:var(--mut);display:block;margin-top:4px;line-height:1.3}
+.drug-btn .mavdot{color:var(--red);font-weight:900}
+.search-results{display:grid;gap:8px;margin:10px 0}
+.search-results button{text-align:left;background:var(--card);color:var(--txt);border:2px solid var(--navy2);border-radius:14px;padding:13px 15px;font-weight:800;cursor:pointer;width:100%}
+.search-results button small{display:block;color:var(--mut);font-weight:600}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip-row button{border:1.5px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:8px 14px;font-weight:750;cursor:pointer}
+.empty-note{color:var(--mut)}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(8,15,32,.72);display:none}
+#sheet.open{display:block}
+.sheet-inner{background:var(--bg);max-width:880px;margin:0 auto;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.sheet-head{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:12px 14px 14px}
+.sheet-head .row{display:flex;gap:10px;align-items:center}
+.back-btn{background:var(--amber);color:#16264a;border:0;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer;min-height:48px}
+.fav-btn{background:#24365e;color:#fff;border:2px solid #4a6396;border-radius:999px;padding:10px 15px;font-weight:850;cursor:pointer;min-height:48px;margin-left:auto}
+.fav-btn.on{background:#fff;color:var(--red);border-color:#fff}
+.sheet-head h2{color:#fff;margin:12px 0 6px;font-size:clamp(1.5rem,5vw,2.1rem)}
+.sheet-body{padding:14px}
+.conc-hero{background:var(--navy);color:#fff;border-radius:18px;padding:16px;margin:0 0 12px}
+.conc-hero .k{color:var(--amber);font-size:.75rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.conc-hero .v{font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:900;line-height:1.25;margin-top:4px}
+.ficha{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin:10px 0}
+.ficha h3{margin:0 0 7px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.ficha p{margin:0}
+.ficha.pos{background:var(--okbg);border-color:var(--ok)} .ficha.pos h3{color:var(--ok)}
+.ficha.alertbox{background:var(--warnbg);border-color:var(--amber)} .ficha.alertbox h3{color:#9a5b12}
+@media(prefers-color-scheme:dark){.ficha.alertbox h3{color:var(--amber)}.ficha.pos h3{color:#6fd598}}
+.ficha ol{margin:0;padding-left:1.3em}.ficha ol li{margin:.45em 0}
+.ficha-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ficha-grid .ficha{margin:0}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}
+.sheet-actions button{border-radius:14px;padding:14px;font-weight:900;cursor:pointer;min-height:54px}
+.sheet-actions .primary{background:var(--amber);color:#16264a;border:0}
+.sheet-actions .ghost{background:var(--card);color:var(--txt);border:2px solid var(--line)}
+@media(max-width:640px){.area-grid{grid-template-columns:1fr}.ficha-grid{grid-template-columns:1fr}.drug-grid{grid-template-columns:1fr 1fr}.drug-btn{min-height:82px;padding:12px}}
+@media(max-width:380px){.drug-grid{grid-template-columns:1fr}}
+
+.selos{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.selo{font-size:.82rem;font-weight:900;padding:7px 11px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--txt)}
+.selo.red{background:var(--red);border-color:var(--red);color:#fff}
+.selo.green{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.selo.amber{background:var(--warnbg);border-color:var(--amber);color:#9a5b12}
+@media(prefers-color-scheme:dark){.selo.green{color:#6fd598}.selo.amber{color:var(--amber)}}
+.dil-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0}
+.dil{border:2px solid var(--line);border-radius:15px;padding:12px 10px;text-align:center;background:var(--card)}
+.dil .nome{display:block;font-weight:900;font-size:.95rem;line-height:1.2}
+.dil .resp{display:block;font-size:1.28rem;font-weight:950;margin:5px 0 2px;line-height:1.1}
+.dil .sub{display:block;color:var(--mut);font-size:.78rem;line-height:1.25}
+.dil.sim{border-color:var(--ok);background:var(--okbg)} .dil.sim .resp{color:var(--ok)}
+.dil.nao{border-color:var(--red);background:var(--redbg)} .dil.nao .resp{color:var(--red)}
+.dil.duvida{border-color:var(--amber);background:var(--warnbg)} .dil.duvida .resp{color:#9a5b12;font-size:1.02rem}
+.dil.na{opacity:.75} .dil.na .resp{color:var(--mut);font-size:1.02rem}
+@media(prefers-color-scheme:dark){.dil.sim .resp{color:#6fd598}.dil.nao .resp{color:#ff9a9e}.dil.duvida .resp{color:var(--amber)}}
+.speed-hero{background:var(--redbg);border:2px solid var(--red);border-radius:18px;padding:16px;margin:10px 0}
+.speed-hero.fast{background:var(--okbg);border-color:var(--ok)}
+.speed-hero .k{font-size:.75rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.speed-hero.fast .k{color:var(--ok)}
+@media(prefers-color-scheme:dark){.speed-hero .k{color:#ff9a9e}.speed-hero.fast .k{color:#6fd598}}
+.speed-hero .v{font-size:clamp(1.25rem,4.5vw,1.7rem);font-weight:950;line-height:1.25;margin:4px 0}
+.speed-hero p{margin:6px 0 0}
+.ficha.react{background:var(--redbg);border-color:var(--red)} .ficha.react h3{color:var(--red)}
+@media(prefers-color-scheme:dark){.ficha.react h3{color:#ff9a9e}}
+@media(max-width:640px){.dil-grid{grid-template-columns:1fr 1fr}}
+@media print{#sheet{display:none!important}nav,.filters,.letters,.search{display:none}section{display:block}details.drug{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Instrutor Almeida · Enfermagem</div>
+<h1>Guia de Diluição de Medicamentos</h1>
+<p><b>Escolha a área, toque na droga e abra a ficha completa:</b> posologia, diluição passo a passo, <b>se pode em SF 0,9%, SG 5%, Ringer lactato ou água para injetáveis</b>, <b>em quanto tempo tem que correr</b>, reações adversas previstas, bomba infusora, acesso exclusivo e calibre do cateter.</p>
+</div></header>
+
+<nav aria-label="Seções do guia"><div class="wrap">
+<button data-tab="home" class="on">⌂ Início</button>
+<button data-tab="az">A–Z completo</button>
+<button data-tab="parada" class="red">♥ Parada cardíaca</button>
+<button data-tab="uti">UTI</button>
+<button data-tab="emerg">Emergência</button>
+<button data-tab="ped">Pediatria</button>
+<button data-tab="clinica">Clínica médica</button>
+<button data-tab="cc">Centro cirúrgico</button>
+<button data-tab="obst">Obstetrícia</button>
+<button data-tab="onco">Oncologia</button>
+<button data-tab="calc">Calculadora</button>
+<button data-tab="acesso">Acesso &amp; bomba</button>
+</div></nav>
+
+<main class="wrap">
+<div class="alert"><b>⚠ Antes de preparar qualquer droga:</b> confira a <b>prescrição</b>, a <b>bula da marca que está na sua mão</b> e o <b>protocolo da sua instituição</b>. Apresentações variam entre fabricantes. Medicamento marcado <span class="badge mav">Alta vigilância</span> exige <b>dupla checagem independente</b> no preparo e na administração. Na dúvida, pare e chame o enfermeiro/farmacêutico — nunca adivinhe uma diluição.</div>
+
+<section id="home" class="on">
+<h2>Onde você está trabalhando?</h2>
+<p class="lead">Toque na área para ver as drogas típicas dela. Depois toque na droga para abrir a ficha completa.</p>
+<input class="search" id="qHome" type="search" placeholder="🔎 Ou busque direto: noradrenalina, vancomicina…" aria-label="Buscar medicamento e abrir a ficha">
+<div class="search-results" id="homeResults"></div>
+<div class="area-grid">
+<button class="area-card" data-goto="uti"><span class="ic">UTI</span><span><b>UTI</b><span>Vasoativas, sedação, analgesia e bloqueadores em infusão contínua</span></span></button>
+<button class="area-card" data-goto="emerg"><span class="ic">!</span><span><b>Emergência</b><span>Bolus, infusões rápidas e o que nunca pode ser bolus</span></span></button>
+<button class="area-card red" data-goto="parada"><span class="ic">♥</span><span><b>Parada cardíaca</b><span>Adrenalina, amiodarona e drogas de indicação específica</span></span></button>
+<button class="area-card" data-goto="ped"><span class="ic">kg</span><span><b>Pediatria</b><span>Dose por kg, calculadora por peso e volumes menores</span></span></button>
+<button class="area-card" data-goto="az"><span class="ic">A–Z</span><span><b>A–Z completo</b><span>Todos os 154 medicamentos em ordem alfabética</span></span></button>
+<button class="area-card" data-goto="clinica"><span class="ic">CM</span><span><b>Clínica médica</b><span>Antibióticos, antifúngicos, eletrólitos, vitaminas e antieméticos</span></span></button>
+<button class="area-card" data-goto="cc"><span class="ic">CC</span><span><b>Centro cirúrgico</b><span>Anestesia, bloqueadores, reversores e antídotos</span></span></button>
+<button class="area-card" data-goto="obst"><span class="ic">OB</span><span><b>Obstetrícia</b><span>Ocitocina, anti-hipertensivos e hemorragia pós-parto</span></span></button>
+<button class="area-card" data-goto="onco"><span class="ic">ON</span><span><b>Oncologia básica</b><span>Quimioterápicos, vesicantes e cuidados de extravasamento</span></span></button>
+<button class="area-card" data-goto="calc"><span class="ic">÷</span><span><b>Calculadora</b><span>Concentração, mL a aspirar, mL/h da bomba e gotejamento</span></span></button>
+</div>
+<h3>★ Favoritos desta consulta</h3>
+<div class="chip-row" id="favRow"><span class="empty-note">Toque em “Favoritar” dentro da ficha da droga para ela ficar aqui.</span></div>
+<h3>Consultadas agora há pouco</h3>
+<div class="chip-row" id="recentRow"><span class="empty-note">As últimas fichas que você abrir aparecem aqui.</span></div>
+</section>
+
+<section id="az">
+<h2>Medicamentos de A a Z</h2>
+<p class="lead">154 medicamentos injetáveis de uso hospitalar. Toque no nome para abrir a ficha completa.</p>
+<input class="search" id="q" type="search" placeholder="🔎 Buscar: noradrenalina, vancomicina, dipirona…" aria-label="Buscar medicamento">
+<div class="letters" id="letters" aria-label="Filtrar por letra"></div>
+<div class="filters" id="filters">
+<button data-f="" class="on">Todos</button>
+<button data-f="mav">Alta vigilância</button>
+<button data-f="parada">Parada</button>
+<button data-f="uti">UTI</button>
+<button data-f="emerg">Emergência</button>
+<button data-f="ped">Também pediátrico</button>
+<button data-f="bomba">Exige bomba</button>
+<button data-f="clinica">Clínica</button>
+<button data-f="cc">Centro cirúrgico</button>
+<button data-f="obst">Obstetrícia</button>
+<button data-f="onco">Oncologia</button>
+</div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+<p class="lead" id="none" hidden>Nenhum medicamento encontrado. Confira a grafia ou limpe a busca.</p>
+</section>
+
+<section id="parada">
+<h2>♥ Parada cardiorrespiratória — adulto</h2>
+<p class="lead">Droga não substitui compressão de qualidade e desfibrilação precoce. Acesso EV calibroso ou intraósseo (IO). Após cada droga, flush de 20 mL de SF 0,9% e elevar o braço, sem interromper as compressões.</p>
+<h3>Drogas da parada — toque para abrir a ficha</h3>
+<div class="drug-grid" data-area="parada"></div>
+<h3>Guia rápido da parada</h3>
+<div class="card red"><div class="big">Adrenalina 1 mg EV/IO a cada 3–5 min</div>
+<p>Ampola <b>1 mg/mL — 1 mL</b>. Pode aplicar direto ou diluir em 9 mL de SF 0,9% (= 0,1 mg/mL, 10 mL). Ritmo <b>não chocável</b> (assistolia/AESP): o quanto antes. Ritmo <b>chocável</b> (FV/TV sem pulso): após o 2º choque. <b>Sem bomba.</b></p></div>
+<div class="card red"><div class="big">Amiodarona 300 mg EV/IO → depois 150 mg</div>
+<p>Ampola <b>50 mg/mL — 3 mL (150 mg)</b>: 1ª dose = <b>2 ampolas (300 mg)</b> em bolus, após o 3º choque na FV/TV sem pulso refratária. 2ª dose = 1 ampola (150 mg). Alternativa: <b>lidocaína 1–1,5 mg/kg</b>, depois 0,5–0,75 mg/kg. <b>Sem bomba na parada</b> (com pulso, amiodarona é lenta e em bomba — ver cartão A–Z).</p></div>
+<div class="card"><h3 style="margin-top:0">Só com indicação específica — NÃO são rotina na parada</h3>
+<table><tr><th>Droga</th><th>Apresentação</th><th>Quando entra</th><th>Preparo rápido</th></tr>
+<tr><td><b>Bicarbonato de sódio 8,4%</b></td><td>1 mEq/mL (10 mL = 10 mEq)</td><td>Acidose metabólica grave, hipercalemia, intoxicação por tricíclico</td><td>EV conforme comando; lavar a via — inativa adrenalina e precipita com cálcio</td></tr>
+<tr><td><b>Gluconato de cálcio 10%</b></td><td>10 mL = 1 g</td><td>Hipercalemia, hipocalcemia, intoxicação por bloqueador de cálcio</td><td>EV lento com monitor; não misturar com bicarbonato</td></tr>
+<tr><td><b>Sulfato de magnésio</b></td><td>10% = 1 g/10 mL · 50% = 5 g/10 mL</td><td>Torsades de pointes / hipomagnesemia</td><td>1–2 g EV conforme comando — conferir o % da ampola</td></tr>
+<tr><td><b>Glicose 50%</b></td><td>10 mL = 5 g</td><td>Hipoglicemia documentada</td><td>EV lento em veia calibrosa + flush</td></tr>
+<tr><td><b>Atropina</b></td><td>0,25 ou 0,5 mg/mL</td><td>Bradicardia sintomática (não é rotina da parada)</td><td>EV direto rápido, sem diluir</td></tr></table></div>
+<div class="card"><h3 style="margin-top:0">Ordem prática no carrinho de parada</h3>
+<ol class="tight">
+<li>Compressões 100–120/min + monitor/desfibrilador. Choque se FV/TV sem pulso.</li>
+<li>Acesso <b>18–20G</b> (ou IO sem demora). Deixe adrenalina aspirada e identificada.</li>
+<li>Anuncie em voz alta: droga, dose em mg, via e horário. Registre cada dose.</li>
+<li>Ciclos de 2 min de RCP entre checagens de ritmo; adrenalina a cada 3–5 min.</li>
+<li>Pense nas causas reversíveis (Hs e Ts) e prepare o pós-parada: monitor, PA, ECG, glicemia, gasometria.</li>
+</ol></div>
+</section>
+
+<section id="uti">
+<h2>UTI — infusões contínuas</h2>
+<p class="lead">Toque na droga para abrir a ficha completa com posologia e diluição passo a passo.</p>
+<div class="drug-grid" data-area="uti"></div>
+<h3>Concentrações-padrão de infusão</h3>
+<p class="lead">Concentrações-padrão mais usadas no Brasil. <b>A concentração do seu serviço pode ser outra</b> — a conta vale para o que está pendurado no suporte: confira o rótulo da bolsa/seringa antes de programar a bomba.</p>
+<table><tr><th>Droga</th><th>Diluição-padrão</th><th>Concentração</th><th>Via / bomba</th></tr>
+<tr><td><b>Noradrenalina</b></td><td>4 ampolas (16 mg base) + SG 5% até 250 mL</td><td>64 mcg/mL</td><td>Central, exclusiva, bomba</td></tr>
+<tr><td><b>Adrenalina (infusão)</b></td><td>4 mg + SG 5% até 250 mL</td><td>16 mcg/mL</td><td>Central, exclusiva, bomba</td></tr>
+<tr><td><b>Dobutamina</b></td><td>250 mg + SG 5%/SF até 250 mL</td><td>1.000 mcg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Dopamina</b></td><td>200 mg + SG 5% até 250 mL</td><td>800 mcg/mL</td><td>Central preferível, bomba</td></tr>
+<tr><td><b>Vasopressina</b></td><td>20 UI + SF/SG até 100 mL</td><td>0,2 UI/mL</td><td>Central, exclusiva, bomba</td></tr>
+<tr><td><b>Nitroglicerina</b></td><td>50 mg + SG 5%/SF até 250 mL</td><td>200 mcg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Nitroprussiato</b></td><td>50 mg + SG 5% até 250 mL, protegido da luz</td><td>200 mcg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Amiodarona (manutenção)</b></td><td>900 mg + SG 5% até 500 mL</td><td>1,8 mg/mL</td><td>Exclusiva, bomba; sem PVC se prolongada</td></tr>
+<tr><td><b>Insulina regular</b></td><td>100 UI + SF 0,9% até 100 mL</td><td>1 UI/mL</td><td>Exclusiva, bomba + glicemia seriada</td></tr>
+<tr><td><b>Heparina</b></td><td>25.000 UI + SF/SG até 250 mL</td><td>100 UI/mL</td><td>Exclusiva, bomba, TTPA</td></tr>
+<tr><td><b>Midazolam</b></td><td>50 mg + SF/SG até 50 mL</td><td>1 mg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Fentanila</b></td><td>1.000 mcg + SF/SG até 100 mL</td><td>10 mcg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Propofol 1%</b></td><td>Puro, 10 mg/mL</td><td>10 mg/mL</td><td>Exclusiva, bomba de seringa; trocar em 12 h</td></tr>
+<tr><td><b>Dexmedetomidina</b></td><td>200 mcg + SF 0,9% até 50 mL</td><td>4 mcg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Cetamina (infusão)</b></td><td>500 mg + SG 5%/SF até 500 mL</td><td>1 mg/mL</td><td>Exclusiva, bomba</td></tr>
+<tr><td><b>Rocurônio / atracúrio (infusão)</b></td><td>50 mg + SF 0,9% até 50 mL</td><td>1 mg/mL</td><td>Exclusiva, bomba; só com ventilação e sedação</td></tr>
+</table>
+<div class="card"><h3 style="margin-top:0">Regras de ouro da infusão contínua</h3>
+<ul class="tight">
+<li><b>Retire do frasco o volume das ampolas</b> antes de completar: 4 ampolas de 4 mL em 250 mL = 234 mL de soro + 16 mL de droga. Sem isso, a concentração fica errada.</li>
+<li>Rotule: droga, concentração, diluente, data/hora do preparo, quem preparou.</li>
+<li>Nunca faça bolus nem colete sangue pela via da vasoativa. Troca de bolsa: prepare a nova antes, sem deixar a via correr vazia nem em bolus.</li>
+<li>Programou a bomba? <b>Segunda pessoa confere</b> droga, concentração, dose e mL/h (dupla checagem).</li>
+<li>Use a <b>Calculadora</b> deste guia para converter mcg/kg/min ↔ mL/h.</li>
+</ul></div>
+</section>
+
+<section id="emerg">
+<h2>Emergência</h2>
+<p class="lead">Toque na droga para abrir a ficha completa com posologia e diluição passo a passo.</p>
+<div class="drug-grid" data-area="emerg"></div>
+<h3>O que mais gera dúvida na emergência</h3>
+<div class="cols">
+<div class="card"><h3 style="margin-top:0">NÃO diluir / bolus rápido</h3><ul class="tight">
+<li><b>Adenosina</b> — bolus em 1–2 s + flush 20 mL + elevar braço. Acesso proximal 18–20G.</li>
+<li><b>Adrenalina na parada</b> — 1 mg direto + flush.</li>
+<li><b>Atropina</b> — direto rápido (lento piora a bradicardia).</li>
+<li><b>Diazepam</b> — direto lento; em soro precipita.</li>
+<li><b>Tenecteplase</b> — bolus único por peso, via exclusiva.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Nunca bolus — infusão lenta obrigatória</h3><ul class="tight">
+<li><b>Vancomicina</b> — 500 mg em ≥60 min; 1 g em ≥120 min.</li>
+<li><b>Fenitoína</b> — só em SF 0,9%, máx. 50 mg/min, monitor.</li>
+<li><b>Cloreto de potássio</b> — sempre diluído, em bomba, nunca direto.</li>
+<li><b>Anfotericina B</b> — só em SG 5%, 2–6 h, protegida da luz.</li>
+<li><b>Ciprofloxacino / levofloxacino</b> — bolsa pronta em 60 min.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Diluente certo importa</h3><ul class="tight">
+<li><b>SG 5%</b>: noradrenalina, amiodarona (infusão), anfotericina B, nitroprussiato.</li>
+<li><b>SF 0,9%</b>: fenitoína (SG precipita), insulina, heparina.</li>
+<li><b>SF ou SG</b>: maioria dos antibióticos e analgésicos — confira o cartão.</li>
+<li><b>Diluente próprio</b>: omeprazol, alteplase, alguns corticoides — não substitua.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Incompatibilidades clássicas</h3><ul class="tight">
+<li>Ceftriaxona × cálcio (Ringer lactato, gluconato) no mesmo equipo.</li>
+<li>Bicarbonato × cálcio (precipita) e × adrenalina (inativa).</li>
+<li>Anfotericina B × SF 0,9% e Ringer (precipita) — só SG 5%.</li>
+<li>Daptomicina e ertapenem × SG 5% (incompatível) — só SF 0,9%.</li>
+<li>Fenitoína × SG 5% e × quase tudo: via exclusiva.</li>
+<li>Na dúvida: vias separadas ou lavar com SF entre as drogas.</li></ul></div>
+</div>
+<p class="lead">Toque em <b>A–Z completo</b> e busque o nome para o preparo passo a passo de cada uma.</p>
+</section>
+
+<section id="ped">
+<h2>Pediatria — dose por kg</h2>
+<p class="lead">Pese a criança sempre que possível. <b>Erro de 10 vezes é o erro pediátrico clássico</b>: leia peso, mg/kg e mg/mL em voz alta com outra pessoa. Nunca passe da dose de adulto.</p>
+<h3>Drogas com uso pediátrico — toque para abrir a ficha</h3>
+<div class="drug-grid" data-area="ped"></div>
+<div class="card calc"><h3 style="margin-top:0">Calculadora rápida de emergência pediátrica</h3>
+<label for="peso">Peso da criança (kg)</label>
+<input id="peso" type="number" inputmode="decimal" min="1" max="80" step="0.1" placeholder="Ex.: 15">
+<div class="result" id="pedResult">Digite o peso para ver as doses.</div></div>
+<table><tr><th>Droga</th><th>Dose por kg</th><th>Preparo / observação</th></tr>
+<tr><td><b>Adrenalina (parada)</b></td><td>0,01 mg/kg EV/IO a cada 3–5 min (máx. 1 mg)</td><td>= 0,1 mL/kg da solução 0,1 mg/mL (1 mg + 9 mL SF)</td></tr>
+<tr><td><b>Amiodarona (parada)</b></td><td>5 mg/kg EV/IO (máx. 300 mg), pode repetir</td><td>Bolus na FV/TV sem pulso refratária</td></tr>
+<tr><td><b>Adenosina (TSV)</b></td><td>0,1 mg/kg (máx. 6 mg) → 0,2 mg/kg (máx. 12 mg)</td><td>Bolus rápido + flush; acesso proximal</td></tr>
+<tr><td><b>Atropina</b></td><td>0,02 mg/kg EV/IO (máx. 0,5 mg criança; 1 mg adolescente)</td><td>Direto rápido, sem diluir</td></tr>
+<tr><td><b>Glicose</b></td><td>Conforme prescrição — em geral glicose 10% 2–5 mL/kg</td><td>Evitar glicose 50% em criança; rechecar glicemia</td></tr>
+<tr><td><b>SF 0,9% (bolus)</b></td><td>10–20 mL/kg conforme prescrição/reavaliação</td><td>Reavaliar perfusão, pulmão e fígado após cada bolus</td></tr>
+<tr><td><b>Dipirona / antibióticos / corticoides</b></td><td>Sempre mg/kg da prescrição</td><td>Diluir em volume menor que o adulto; usar bomba de seringa em lactente</td></tr></table>
+<div class="card"><h3 style="margin-top:0">Volumes e acesso na criança</h3><ul class="tight">
+<li>Cateter <b>24G (amarelo)</b> neonato/lactente; <b>22G (azul)</b> criança maior. Na emergência, o melhor acesso é o que você consegue — IO se não houver veia rápido.</li>
+<li>Antibiótico: dilua para concentração semelhante à do adulto, em volume proporcional (ex.: vancomicina ≤5 mg/mL, ≥60 min).</li>
+<li>Use <b>bomba de seringa</b> para volumes pequenos e drogas vasoativas/sedação.</li>
+<li>Confira a dose máxima de adulto e a função renal antes de preparar.</li></ul></div>
+</section>
+
+<section id="clinica">
+<h2>Clínica médica</h2>
+<p class="lead">Antibióticos, antifúngicos e antivirais IV, eletrólitos, vitaminas, antieméticos e drogas de enfermaria. Toque na droga: a ficha mostra SF / SG / Ringer / água, tempo de infusão e reações previstas.</p>
+<div class="drug-grid" data-area="clinica"></div>
+<div class="card"><h3 style="margin-top:0">Diluente que mais confunde na clínica</h3><ul class="tight">
+<li><b>Só SF 0,9%</b>: daptomicina, ertapenem e fenitoína (SG precipita/incompatível).</li>
+<li><b>Só SG 5%</b>: anfotericina B convencional e lipossomal (SF e Ringer precipitam).</li>
+<li><b>Ringer lactato NÃO</b> com ceftriaxona (cálcio precipita) nem com fosfato de potássio sem a farmácia confirmar.</li>
+<li>Na ficha, <b>? NÃO CONFIRMADO</b> significa: não use esse diluente sem conferir a bula da marca ou a farmácia.</li></ul></div>
+</section>
+
+<section id="cc">
+<h2>Centro cirúrgico e anestesia</h2>
+<p class="lead">Indutores, bloqueadores neuromusculares, opioides potentes, reversores e antídotos. Toque na droga para abrir a ficha completa.</p>
+<div class="drug-grid" data-area="cc"></div>
+<div class="card red"><h3 style="margin-top:0">Bloqueador neuromuscular: regra absoluta</h3>
+<p>Rocurônio, atracúrio, cisatracúrio e suxametônio só com <b>via aérea, ventilação e sedação garantidas</b>. Paciente paralisado não respira e não sinaliza dor. Confira o rótulo em voz alta antes de aspirar.</p></div>
+</section>
+
+<section id="obst">
+<h2>Obstetrícia</h2>
+<p class="lead">Indução/condução, hemorragia pós-parto e hipertensão na gestação. Toque na droga para abrir a ficha completa.</p>
+<div class="drug-grid" data-area="obst"></div>
+<div class="card red"><h3 style="margin-top:0">Ocitocina rápida é perigosa</h3>
+<p>Bolus rápido de ocitocina causa <b>hipotensão, taquicardia e hipertonia uterina</b>. Na indução, sempre em <b>bomba</b>, titulada pelas contrações e pelo BCF, conforme protocolo obstétrico.</p></div>
+</section>
+
+<section id="onco">
+<h2>Oncologia básica</h2>
+<p class="lead">Quimioterápicos mais usados, com vesicantes e cuidados de extravasamento. Preparo somente por profissional treinado, com EPI e protocolo oncológico na mão.</p>
+<div class="drug-grid" data-area="onco"></div>
+<div class="card red"><h3 style="margin-top:0">Vincristina: somente EV</h3>
+<p><b>Vincristina intratecal é fatal.</b> Nunca deixe seringa/minibolsa de vincristina junto de material de punção lombar. Rótulo obrigatório: <b>SOMENTE EV — INTRATECAL É FATAL</b>.</p></div>
+<div class="card"><h3 style="margin-top:0">Extravasamento de quimioterápico</h3><ol class="tight">
+<li><b>Pare a infusão</b> e não retire o cateter ainda; aspire o resíduo.</li>
+<li>Avise médico/enfermeiro e farmácia; registre droga, volume e local.</li>
+<li>Compressa e antídoto somente conforme protocolo da droga (vesicante x irritante muda a conduta).</li></ol></div>
+</section>
+
+<section id="calc">
+<h2>Calculadora de diluição e gotejamento</h2>
+<p class="lead">Confira o resultado com outra pessoa antes de administrar. Vírgula ou ponto: use ponto nos campos (ex.: 0.1).</p>
+<div class="cols">
+<div class="card calc"><h3 style="margin-top:0">1 · Concentração da solução</h3>
+<label>Quantidade da droga (mg)</label><input id="c1mg" type="number" inputmode="decimal" placeholder="Ex.: 500">
+<label>Volume final (mL)</label><input id="c1ml" type="number" inputmode="decimal" placeholder="Ex.: 100">
+<div class="result" id="r1">—</div></div>
+<div class="card calc"><h3 style="margin-top:0">2 · Quantos mL aspirar (regra de três)</h3>
+<label>Dose prescrita (mg)</label><input id="c2dose" type="number" inputmode="decimal" placeholder="Ex.: 250">
+<label>Concentração que você tem (mg/mL)</label><input id="c2conc" type="number" inputmode="decimal" placeholder="Ex.: 50">
+<div class="result" id="r2">—</div></div>
+<div class="card calc"><h3 style="margin-top:0">3 · Bomba: mcg/kg/min → mL/h</h3>
+<label>Dose (mcg/kg/min)</label><input id="c3dose" type="number" inputmode="decimal" placeholder="Ex.: 0.1">
+<label>Peso (kg)</label><input id="c3peso" type="number" inputmode="decimal" placeholder="Ex.: 70">
+<label>Concentração da bolsa (mcg/mL)</label><input id="c3conc" type="number" inputmode="decimal" placeholder="Ex.: 64 (noradrenalina padrão)">
+<div class="result" id="r3">—</div></div>
+<div class="card calc"><h3 style="margin-top:0">4 · Gotejamento sem bomba</h3>
+<label>Volume (mL)</label><input id="c4vol" type="number" inputmode="decimal" placeholder="Ex.: 500">
+<label>Tempo (horas)</label><input id="c4h" type="number" inputmode="decimal" placeholder="Ex.: 8">
+<div class="result" id="r4">—</div></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Fórmulas para guardar</h3><ul class="tight">
+<li><b>Concentração</b> = mg ÷ mL final.</li>
+<li><b>mL a aspirar</b> = dose (mg) ÷ concentração (mg/mL).</li>
+<li><b>mL/h</b> = dose (mcg/kg/min) × peso (kg) × 60 ÷ concentração (mcg/mL).</li>
+<li><b>Gotas/min</b> (equipo 20 gotas/mL) = volume (mL) ÷ (tempo em h × 3). <b>Microgotas/min</b> (60/mL) = volume ÷ tempo em h = mL/h.</li>
+<li>1 g = 1.000 mg · 1 mg = 1.000 mcg · SF 0,9% · SG 5% · AD = água para injetáveis.</li></ul></div>
+</section>
+
+<section id="acesso">
+<h2>Acesso venoso, cateter e bomba infusora</h2>
+<table><tr><th>Calibre</th><th>Cor</th><th>Fluxo aprox.</th><th>Uso típico</th></tr>
+<tr><td><b>14G</b></td><td><span class="dot" style="background:#f07818"></span>Laranja</td><td>~270–330 mL/min</td><td>Trauma, hemorragia maciça</td></tr>
+<tr><td><b>16G</b></td><td><span class="dot" style="background:#9aa3ad"></span>Cinza</td><td>~180–220 mL/min</td><td>Cirurgia grande, transfusão rápida</td></tr>
+<tr><td><b>18G</b></td><td><span class="dot" style="background:#1e9e4a"></span>Verde</td><td>~90–120 mL/min</td><td>Emergência adulto, sangue, contraste, parada</td></tr>
+<tr><td><b>20G</b></td><td><span class="dot" style="background:#f2a7bb"></span>Rosa</td><td>~60 mL/min</td><td>Rotina do adulto — o mais versátil</td></tr>
+<tr><td><b>22G</b></td><td><span class="dot" style="background:#2a6fd6"></span>Azul</td><td>~30–36 mL/min</td><td>Veia fina/frágil, idoso, criança</td></tr>
+<tr><td><b>24G</b></td><td><span class="dot" style="background:#f5c518"></span>Amarelo</td><td>~13–20 mL/min</td><td>Neonato, lactente, veia muito delicada</td></tr></table>
+<p class="lead">Regra: <b>menor calibre que atende à terapia</b> — menos trauma na veia. Na emergência, o contrário: o maior que você conseguir rápido. Confira o número impresso no cateter, não só a cor.</p>
+<div class="cols">
+<div class="card"><h3 style="margin-top:0">Bomba infusora OBRIGATÓRIA</h3><ul class="tight">
+<li>Vasoativas (noradrenalina, adrenalina, dobutamina, dopamina, vasopressina)</li>
+<li>Sedação/analgesia contínua (midazolam, fentanila, propofol)</li>
+<li>Insulina EV, heparina, antiarrítmico em manutenção</li>
+<li>Eletrólito concentrado (KCl), nitroprussiato, nitroglicerina</li>
+<li>Infusão prolongada de antibiótico (ex.: meropenem 3 h, pip-tazo 4 h)</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Acesso EXCLUSIVO (via só daquela droga)</h3><ul class="tight">
+<li>Vasoativas e sedação contínua — nunca bolus de outra droga na mesma via</li>
+<li>Trombolítico (alteplase/tenecteplase), fenitoína, anfotericina B</li>
+<li>Insulina e heparina em infusão</li>
+<li>Nutrição parenteral (não misturar nada)</li>
+<li>Na dúvida entre duas drogas: vias separadas ou lavar com SF entre elas</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Acesso central preferível</h3><ul class="tight">
+<li>Noradrenalina/dopamina por tempo prolongado ou dose alta (periférico só temporário, veia proximal calibrosa, vigilância do sítio)</li>
+<li>Amiodarona concentrada/prolongada, KCl concentrado</li>
+<li>Vesicantes e soluções muito irritantes ou hiperosmolares</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Extravasamento: reconheceu, agiu</h3><ol class="tight">
+<li><b>Pare a infusão</b> imediatamente. Não retire o cateter ainda.</li>
+<li>Aspire o resíduo pelo cateter, depois retire.</li>
+<li>Eleve o membro, avise médico/enfermeiro e registre (droga, volume, local, aspecto).</li>
+<li>Compressa fria ou morna e antídoto (ex.: fentolamina na noradrenalina) só conforme protocolo/prescrição.</li></ol></div>
+</div>
+</section>
+
+<footer>
+<h2 style="font-size:1.15rem">Referências consultadas</h2>
+<p>Conteúdo organizado a partir de fontes consagradas; quando há divergência entre fontes, o cartão indica a faixa/preparo mais usual e manda conferir a bula da marca e o protocolo institucional, que prevalecem.</p>
+<ol>
+<li>Empresa Brasileira de Serviços Hospitalares (EBSERH) — Guias e tabelas de reconstituição/diluição/estabilidade de medicamentos injetáveis de hospitais universitários (HU-UFGD, 1ª ed. 2017; tabela EBSERH, emissão 27/10/2023).</li>
+<li>Bulas oficiais de medicamentos injetáveis aprovadas pela ANVISA (consulta pelo Bulário Eletrônico) — ex.: cloridrato de vancomicina, hemitartarato de norepinefrina.</li>
+<li>American Heart Association — Diretrizes de RCP e Cuidados Cardiovasculares de Emergência (2020, com atualizações focadas posteriores): parada no adulto e PALS pediátrico.</li>
+<li>Sociedade Brasileira de Cardiologia — Diretriz de Ressuscitação Cardiopulmonar e Cuidados Cardiovasculares de Emergência.</li>
+<li>Instituto para Práticas Seguras no Uso de Medicamentos (ISMP Brasil) — Medicamentos Potencialmente Perigosos / de Alta Vigilância: lista e dupla checagem.</li>
+<li>Bulas oficiais (ANVISA/DailyMed) de dexmedetomidina, cetamina/escetamina, rocurônio e atracúrio — apresentação, diluição e posologia de referência dessas drogas.</li>
+<li>Bulas oficiais (ANVISA/DailyMed) dos medicamentos acrescentados nesta edição — antimicrobianos, antifúngicos/antivirais, obstétricos, anestésicos, oncológicos básicos, eletrólitos, vitaminas e antídotos — incluindo levetiracetam (SF 0,9%, SG 5% e Ringer lactato; infusão de 15 min), ocitocina (infusão em bomba, nunca bolus rápido) e vincristina (somente EV; intratecal fatal).</li>
+<li>Manuais institucionais de diluição e infusão de hospitais universitários e serviços de farmácia hospitalar brasileiros (concentrações-padrão de UTI).</li>
+</ol>
+<p><b>Instrutor Almeida.</b> Guia de consulta rápida para profissionais de enfermagem. Não substitui prescrição médica, bula atualizada nem protocolo da instituição.</p>
+</footer>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+<div class="sheet-inner">
+<div class="sheet-head">
+<div class="row"><button class="back-btn" id="sheetBack">← Voltar</button><button class="fav-btn" id="sheetFav">☆ Favoritar</button></div>
+<h2 id="sheetName"></h2>
+<div id="sheetBadges"></div>
+</div>
+<div class="sheet-body" id="sheetBody"></div>
+</div>
+</div>
+</main>
+
+<script>
+var DRUGS=[["Acetilcisteína", "emerg", 0, "Ampola 100 mg/mL — 3 mL (300 mg)", "Não se aplica (solução pronta)", "EV: 100–250 mL SF 0,9% ou SG 5% (conforme dose/protocolo de intoxicação)", "Variável conforme esquema", "Infusão em ≥15 min; na intoxicação por paracetamol, seguir esquema em horas da bula", "Recomendada em infusão prolongada", "Não exclusivo", "20–22G adulto", "Uso imediato após diluir; proteger da luz", "Reação anafilactoide pode ocorrer: reduzir/pausar e avisar médico. Inalatório: diluir em igual volume de SF."], ["Aciclovir", "uti", 0, "Frasco-ampola 250 mg pó", "10 mL de água para injetáveis (25 mg/mL)", "100 mL SF 0,9% ou SG 5% por 250 mg (adulto). Criança: volume menor conforme prescrição", "≈2,5 mg/mL; não passar de 7 mg/mL", "60 min, nunca bolus", "Recomendada para garantir 60 min", "Preferir via exclusiva durante a infusão", "20–22G; veia calibrosa", "Até 12 h temp. ambiente; NÃO refrigerar (precipita)", "Hidratar bem antes/durante. Extravasamento é irritante. Ajuste renal. Incompatível com muitas drogas no mesmo equipo."], ["Ácido tranexâmico", "emerg", 0, "Ampola 50 mg/mL — 5 mL (250 mg)", "Não se aplica", "EV direto lento sem diluir OU 25–100 mL SF 0,9%/SG 5%", "50 mg/mL (direto) ou 2,5–10 mg/mL", "Direto: 1 mL/min (250 mg em 5 min). Infusão: 30–60 min", "Não obrigatória; útil em infusão", "Não exclusivo", "20–22G", "Uso imediato; não refrigerar", "EV rápido causa hipotensão. Não misturar com sangue/penicilina no mesmo equipo."], ["Adenosina", "emerg parada", 1, "Ampola 3 mg/mL — 2 mL (6 mg)", "Não se aplica", "NÃO DILUIR. Bolus EV rápido + flush imediato de 20 mL SF 0,9% e elevar o braço", "3 mg/mL", "Bolus em 1–2 segundos", "NÃO — nunca em bomba", "Via exclusiva no momento; acesso o mais proximal possível (fossa antecubital)", "18–20G adulto; criança 22G proximal", "Uso imediato; NÃO refrigerar (cristaliza)", "Meia-vida de segundos: se demorar, não funciona. Monitor/ECG contínuo. Avisar: sensação de aperto no peito é esperada e breve."], ["Adrenalina (epinefrina)", "parada emerg uti ped", 1, "Ampola 1 mg/mL — 1 mL", "Não se aplica", "PARADA: 1 mg EV direto (pode diluir em 9 mL SF = 0,1 mg/mL). INFUSÃO: ex. 4 mg em 250 mL SG 5%", "Parada: 0,1–1 mg/mL. Infusão: 16 mcg/mL (exemplo)", "Parada: bolus a cada 3–5 min + flush 20 mL. Infusão: contínua titulada", "Parada: NÃO. Infusão contínua: OBRIGATÓRIA", "Infusão: via exclusiva. Parada: qualquer acesso pérvio, preferir calibroso", "18–20G adulto; IO se não houver veia", "Proteger da luz; solução rosada/marrom = descartar", "ALTA VIGILÂNCIA. Não confundir 1 mg/mL com 0,1 mg/mL. Na criança: 0,01 mg/kg (0,1 mL/kg de 0,1 mg/mL), máx. 1 mg."], ["Albumina humana 20%", "uti", 0, "Frasco 50 mL (10 g) — 200 mg/mL", "Não se aplica", "Pode infundir pura ou diluir em SF 0,9%/SG 5% conforme prescrição", "200 mg/mL ou menor", "1–2 mL/min; terminar em até 4 h após abrir", "Não obrigatória", "Via exclusiva recomendada; equipo com filtro", "18–20G", "Usar em até 4 h após abertura", "Não misturar com outras drogas. Observar sobrecarga de volume e reação alérgica."], ["Amicacina", "ped", 0, "Ampola 250 mg/mL — 2 mL (500 mg) e outras", "Não se aplica", "100 mL SF 0,9% ou SG 5% (adulto); criança volume proporcional", "≈5 mg/mL (500 mg/100 mL)", "30–60 min", "Não obrigatória; recomendada em criança", "Não exclusivo", "20–22G; criança 22–24G", "Uso imediato preferencial", "Nefro e ototóxica: conferir função renal e dose por kg. Não misturar com penicilinas no mesmo frasco."], ["Aminofilina", "emerg", 0, "Ampola 24 mg/mL — 10 mL (240 mg)", "Não se aplica", "50–100 mL SF 0,9% ou SG 5%", "2,4–4,8 mg/mL", "Não passar de 25 mg/min; infusão ≈30 min", "Recomendada", "Não exclusivo", "20–22G", "Uso imediato; pode cristalizar se refrigerada", "Janela terapêutica estreita: arritmia, convulsão. Monitorar FC/ECG."], ["Amiodarona", "parada emerg uti ped", 1, "Ampola 50 mg/mL — 3 mL (150 mg)", "Não se aplica", "PARADA: 300 mg EV direto (2 ampolas). COM PULSO: 150 mg em 100 mL SG 5%. Manutenção: ex. 900 mg em 500 mL SG 5%", "Parada: 50 mg/mL. Carga: 1,5 mg/mL. Manutenção: 1,8 mg/mL", "Parada: bolus. Com pulso: 150 mg em 10 min. Depois 1 mg/min por 6 h e 0,5 mg/min", "Com pulso/manutenção: OBRIGATÓRIA. Parada: não", "Via exclusiva; preferir central em infusão prolongada/concentrada", "18–20G; central se >24 h ou concentração alta", "Uso imediato; proteger da luz", "Diluir preferencialmente em SG 5% (não SF em infusão prolongada). Infusão >2 h: frasco/bolsa sem PVC. Hipotensão e flebite são comuns. Criança em parada: 5 mg/kg, máx. 300 mg."], ["Ampicilina", "ped", 0, "Frasco-ampola 500 mg e 1 g", "EV: 5 mL (500 mg) a 10 mL (1 g) de água/SF. IM: conforme bula", "50–100 mL SF 0,9% (preferir SF; SG reduz estabilidade)", "10 mg/mL (1 g/100 mL)", "EV lento 3–5 min (dose pequena) ou infusão 15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Curta: usar logo após reconstituir (1 h temp. ambiente, faixa varia por bula)", "História de alergia a penicilina: NÃO administrar e avisar."], ["Anfotericina B (convencional)", "uti", 1, "Frasco-ampola 50 mg pó", "10 mL de água para injetáveis (sem SF)", "500 mL SG 5% — SOMENTE SG 5%", "0,1 mg/mL", "2–6 horas", "OBRIGATÓRIA / infusão controlada", "Via exclusiva; preferir central", "20G ou central", "Proteger da luz; conferir bula (refrigerada dura mais)", "INCOMPATÍVEL com SF 0,9% (precipita). Nefrotóxica, febre/calafrios, hipocalemia. Pré-medicação e hidratação conforme prescrição."], ["Atracúrio", "uti emerg ped", 1, "Ampola 10 mg/mL — 2,5 mL (25 mg) e 5 mL (50 mg)", "Não se aplica (solução pronta)", "Bolus EV direto. Infusão: diluir em SF 0,9% ou SG 5% para 0,2–5 mg/mL — ex.: 50 mg (5 mL) + 45 mL SF 0,9% = 50 mL", "10 mg/mL (bolus); 1 mg/mL no exemplo de infusão", "Bolus EV; infusão contínua titulada pelo bloqueio neuromuscular", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI prolongado", "Diluído: usar em até 24 h; frasco refrigerado, não congelar — conferir bula", "BLOQUEADOR NEUROMUSCULAR: só com via aérea, ventilação e sedação garantidas — paciente paralisado não respira nem sinaliza dor. NÃO IM. Bolus rápido libera histamina: rubor e hipotensão. Incompatível com soluções alcalinas na mesma via (precipita). Monitorar bloqueio (TOF), ventilação e PA."], ["Atropina", "emerg parada ped", 1, "Ampola 0,25 mg/mL ou 0,5 mg/mL — 1 mL", "Não se aplica", "NÃO DILUIR para bradicardia: EV direto rápido", "0,25–0,5 mg/mL", "Bolus rápido; repetir a cada 3–5 min (máx. 3 mg adulto)", "NÃO", "Não exclusivo", "20–22G; criança 22–24G", "Uso imediato", "Dose baixa/lenta pode piorar a bradicardia. Criança: 0,02 mg/kg EV/IO (máx. 0,5 mg criança / 1 mg adolescente). Não é droga de rotina da parada."], ["Benzilpenicilina benzatina", "ped", 0, "Frasco-ampola 600.000 UI e 1.200.000 UI", "4 mL de água para injetáveis (conferir bula da marca)", "NÃO DILUIR para infusão", "Suspensão para IM", "IM profunda, lento", "NÃO", "NÃO EV — IM EXCLUSIVO (glúteo/vasto lateral)", "Agulha IM adequada (ex. 21G x 25–30 mm adulto)", "Uso imediato após reconstituir", "NUNCA EV: risco de morte. Nunca misturar com anestésico salvo orientação expressa. Observar alergia."], ["Benzilpenicilina potássica (cristalina)", "ped", 0, "Frasco-ampola 5.000.000 UI", "8–10 mL de água para injetáveis (volume final ≈10 mL)", "100 mL SF 0,9% ou SG 5%", "50.000 UI/mL", "30–60 min adulto; criança 15–30 min conforme dose", "Recomendada", "Não exclusivo", "20–22G", "Curta após diluir; usar logo", "Contém potássio: cuidado em insuficiência renal/hipercalemia. Alergia a penicilina."], ["Bicarbonato de sódio 8,4%", "parada emerg uti ped", 1, "Ampola/frasco 8,4% = 1 mEq/mL (10 mL = 10 mEq)", "Não se aplica", "Parada com indicação específica: EV direto. Correção: diluir em SG 5%/água conforme prescrição e gasometria", "1 mEq/mL (8,4%)", "Direto lento conforme indicação; infusão controlada", "Em infusão: sim", "Via exclusiva no momento; NÃO misturar com cálcio/adrenalina no mesmo equipo", "18–20G; central preferível se concentrado/prolongado", "Uso imediato", "NÃO é rotina na parada. Incompatível com cálcio (precipita) e inativa adrenalina: lavar via entre drogas. Risco de hipernatremia/alcalose."], ["Bromoprida", "", 0, "Ampola 5 mg/mL — 2 mL (10 mg)", "Não se aplica", "EV direto lento ou 50–100 mL SF 0,9%", "0,1–0,2 mg/mL diluída", "EV lento (≥3 min) ou infusão curta", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Pode causar sintomas extrapiramidais (inquietação, torcicolo)."], ["Cefazolina", "ped", 0, "Frasco-ampola 1 g", "10 mL de água/SF", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "15–60 min (usualmente 30 min)", "Não obrigatória", "Não exclusivo", "20–22G", "Conferir bula; em geral 24 h refrigerada", "Alergia a cefalosporina/penicilina grave: avisar antes."], ["Cefepima", "ped uti", 0, "Frasco-ampola 1 g e 2 g", "10 mL de água/SF por frasco", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "30 min (infusão prolongada só com prescrição/protocolo)", "Recomendada em infusão prolongada", "Não exclusivo", "20–22G", "Usar logo; conferir bula", "Ajuste renal importante: neurotoxicidade (confusão, mioclonia) se acumular."], ["Ceftriaxona", "ped", 0, "Frasco-ampola 500 mg e 1 g EV", "10 mL de água para injetáveis (1 g)", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "15–30 min (até 60 min conforme dose)", "Não obrigatória", "Não exclusivo, mas NÃO misturar com cálcio no mesmo equipo", "20–22G; criança 22–24G", "Usar logo após diluir", "INCOMPATÍVEL com soluções com cálcio (Ringer lactato, gluconato de cálcio) no mesmo equipo, sobretudo em neonato."], ["Cetamina", "uti emerg ped", 1, "Frasco-ampola 50 mg/mL — 10 mL (500 mg); existem outras concentrações — confira o rótulo", "Não se aplica (solução pronta)", "Bolus EV lento conforme prescrição. Infusão: 10 mL (500 mg) em 500 mL SG 5% ou SF 0,9% = 1 mg/mL; com restrição de volume, em 250 mL = 2 mg/mL", "50 mg/mL (frasco); 1–2 mg/mL (infusão)", "Bolus EV lento (cerca de 60 s); infusão contínua titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI prolongado", "Diluída a 1–2 mg/mL: estável 24 h conforme bula consultada", "Confira se o frasco é CETAMINA ou ESCETAMINA: as doses NÃO são intercambiáveis. Monitorar via aérea, respiração, PA e nível de consciência; pode haver laringoespasmo e reação de emergência (agitação/alucinação). Incompatível com barbitúrico na mesma seringa (precipita)."], ["Cetoprofeno EV", "", 0, "Frasco-ampola 100 mg pó", "5 mL de SF/água (conferir bula)", "100–150 mL SF 0,9% ou SG 5%", "≈0,7–1 mg/mL", "20–30 min, nunca bolus rápido", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato; proteger da luz", "Risco renal, gástrico e sangramento. Evitar em idoso desidratado/IRC sem orientação."], ["Ciprofloxacino", "", 0, "Bolsa pronta 2 mg/mL — 200 mg/100 mL", "Não se aplica (já vem diluído)", "Não diluir mais, salvo prescrição", "2 mg/mL", "60 min", "Recomendada para garantir 60 min", "Não exclusivo", "20–22G", "Proteger da luz; não refrigerar bolsa", "Infusão rápida causa hipotensão/flebite. Interage com muitos fármacos."], ["Clindamicina", "ped", 0, "Ampola 150 mg/mL — 4 mL (600 mg)", "Não se aplica", "50–100 mL SF 0,9% ou SG 5% por 600 mg", "6–12 mg/mL; não passar de 18 mg/mL", "10–60 min; não passar de 30 mg/min (600 mg em ≥20 min)", "Recomendada", "Não exclusivo", "20–22G", "Conferir bula", "EV rápido pode causar hipotensão/parada. Diarreia por C. difficile: avisar se surgir."], ["Cloreto de potássio 19,1%", "uti emerg", 1, "Ampola 19,1% — 10 mL (25,6 mEq de K+ por ampola)", "Não se aplica", "SEMPRE DILUIR: ex. 1 ampola em 500–1000 mL SF/SG conforme prescrição. Concentrações maiores só em UTI/central", "Conforme prescrição; periférico em geral ≤40 mEq/L", "Nunca bolus. Velocidade conforme prescrição (em geral ≤10 mEq/h periférico; maior só UTI monitorada)", "OBRIGATÓRIA", "Via exclusiva recomendada; central se concentrado/rápido", "20G periférico ou central", "Uso imediato após preparo", "ALTA VIGILÂNCIA: bolus mata. Dupla checagem, ECG/monitor, conferir K+ sérico e função renal. Etiqueta 'DILUIR ANTES'."], ["Dexametasona", "ped emerg", 0, "Ampola 4 mg/mL — 2,5 mL (10 mg)", "Não se aplica", "EV direto lento ou 50–100 mL SF 0,9%/SG 5%", "Variável", "EV lento 2–5 min ou infusão curta", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Hiperglicemia, hipertensão. Não misturar na mesma seringa com outras drogas sem conferir."], ["Dexmedetomidina", "uti emerg", 1, "Ampola/frasco 100 mcg/mL — 2 mL (200 mcg)", "Não se aplica (solução pronta)", "2 mL (200 mcg) + 48 mL SF 0,9% = 50 mL. Agitar suavemente", "4 mcg/mL", "Infusão contínua titulada; dose de ataque, se prescrita, em 10 min — nunca bolus rápido", "OBRIGATÓRIA", "Via exclusiva", "20–22G; central em UTI prolongado", "Uso imediato após diluir; conferir bula da marca", "Bradicardia e hipotensão são os efeitos esperados a vigiar: monitorar FC, PA e sedação. Não fazer bolus. Reduzir dose em idoso e insuficiência hepática conforme prescrição."], ["Diazepam", "emerg ped", 1, "Ampola 5 mg/mL — 2 mL (10 mg)", "Não se aplica", "NÃO DILUIR em soro (precipita/adsorve). EV direto lento", "5 mg/mL", "2–5 mg/min EV lento", "NÃO", "Via exclusiva no momento", "20–22G; veia calibrosa", "Uso imediato; proteger da luz", "Depressão respiratória: monitorar, ter suporte ventilatório. Não misturar com outras drogas na seringa."], ["Dipirona", "ped", 0, "Ampola 500 mg/mL — 2 mL (1 g)", "Não se aplica", "10–20 mL SF 0,9% para EV lento OU 100 mL SF para infusão", "50–100 mg/mL (lento) ou 10 mg/mL", "EV bem lento (≥5 min por 1 g) ou infusão 15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato", "EV rápido causa hipotensão. Criança: dose por kg prescrita; conferir peso."], ["Dobutamina", "uti emerg", 1, "Ampola 12,5 mg/mL — 20 mL (250 mg)", "Não se aplica", "Ex. 250 mg em 230 mL SG 5% ou SF 0,9% = 250 mL", "1.000 mcg/mL (1 mg/mL) no exemplo", "Infusão contínua titulada (mcg/kg/min)", "OBRIGATÓRIA", "Via exclusiva", "Central preferível; periférico calibroso temporário", "Uso imediato; solução rosada leve pode ocorrer — conferir bula", "Monitor ECG/PA. Não misturar com bicarbonato/alcalinos. Taquiarritmia e hipotensão."], ["Dopamina", "uti emerg", 1, "Ampola 5 mg/mL — 10 mL (50 mg)", "Não se aplica", "Ex. 200 mg (4 ampolas) em 250 mL SG 5% ou SF 0,9%", "800 mcg/mL no exemplo", "Infusão contínua titulada (mcg/kg/min)", "OBRIGATÓRIA", "Via exclusiva; preferir central", "Central; periférico 18–20G proximal temporário", "Proteger da luz; descartar se escurecer", "Vesicante: extravasamento necrosa. Não misturar com bicarbonato. Monitor ECG/PA."], ["Enoxaparina", "", 1, "Seringa pronta 20/40/60/80/100 mg SC", "Não se aplica", "NÃO DILUIR. SC no abdome, sem aspirar e sem massagear", "Pronta para uso", "SC lento", "NÃO", "NÃO EV (salvo protocolo específico de hemodinâmica)", "Agulha da seringa pronta", "Uso imediato", "ALTA VIGILÂNCIA: sangramento. Não expulsar a bolha de ar da seringa. Rodiziar local."], ["Escopolamina (butilbrometo)", "", 0, "Ampola 20 mg/mL — 1 mL", "Não se aplica", "EV direto lento ou diluir em 10 mL SF; IM também", "2 mg/mL diluída", "EV lento", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Taquicardia, boca seca, retenção urinária. Cuidado em glaucoma/hiperplasia prostática."], ["Fenitoína", "emerg uti", 1, "Ampola 50 mg/mL — 5 mL (250 mg)", "Não se aplica", "SOMENTE SF 0,9%: ex. 250 mg em 100 mL SF (usar filtro em linha se protocolo exigir)", "≤10 mg/mL; usual 2,5 mg/mL no exemplo", "Máx. 50 mg/min adulto (25 mg/min idoso/cardiopata); criança 1 mg/kg/min, máx. 50 mg/min", "OBRIGATÓRIA / infusão controlada", "Via exclusiva; veia calibrosa", "18–20G; evitar mão/pé", "Uso imediato; NÃO refrigerar; incompatível com SG 5%", "INCOMPATÍVEL com SG 5% e muitas drogas. Hipotensão/arritmia se rápida: monitor ECG/PA. Extravasamento grave."], ["Fenobarbital", "emerg ped", 1, "Ampola 100 mg/mL — 2 mL (200 mg)", "Não se aplica", "EV lento direto ou diluir em 10–20 mL SF/água conforme bula", "10–20 mg/mL diluído", "Máx. 50–75 mg/min adulto; criança conforme prescrição", "Recomendada em infusão", "Via exclusiva no momento", "20–22G", "Uso imediato", "Depressão respiratória e hipotensão: monitorar, suporte ventilatório pronto."], ["Fentanila", "uti emerg ped", 1, "Ampola 50 mcg/mL — 2/5/10 mL", "Não se aplica", "Bolus EV lento direto ou infusão: ex. 1.000 mcg em 100 mL SF/SG (10 mcg/mL) conforme protocolo", "50 mcg/mL (bolus) ou 10 mcg/mL (exemplo infusão)", "Bolus lento (≥1–2 min); infusão contínua titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI prolongado", "Uso imediato; proteger da luz", "ALTA VIGILÂNCIA opioide: rigidez torácica se rápido, depressão respiratória. Naloxona disponível. Dupla checagem."], ["Furosemida", "emerg uti ped", 0, "Ampola 10 mg/mL — 2 mL (20 mg)", "Não se aplica", "EV direto lento ou infusão em 50–100 mL SF/SG", "10 mg/mL direto; 0,2–0,4 mg/mL infusão", "Direto: 20 mg em 1–2 min. Doses altas: não passar de 4 mg/min", "Em infusão contínua: sim", "Não exclusivo; não misturar com drogas ácidas", "20–22G", "Proteger da luz; usar logo", "Ototoxicidade se rápida/dose alta. Monitorar K+, Mg++, PA e diurese."], ["Gentamicina", "ped", 0, "Ampola 40 mg/mL — 2 mL (80 mg) e outras", "Não se aplica", "50–100 mL SF 0,9% ou SG 5% (adulto)", "0,8–1,6 mg/mL", "30–60 min", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato preferencial", "Nefro/ototóxica: dose por kg, função renal, nível sérico quando indicado."], ["Glicose 50%", "emerg ped", 1, "Ampola 50% — 10 mL (5 g)", "Não se aplica", "EV direto lento em veia calibrosa; criança geralmente usa glicose 10–25% conforme prescrição", "500 mg/mL", "Lento, com flush de SF depois", "Não em bolus", "Via exclusiva no momento; preferir central se repetido", "18–20G adulto; criança conferir concentração", "Uso imediato", "Muito irritante/vesicante: extravasamento necrosa. Rechecar glicemia capilar. Não confundir 50% com 5%."], ["Gluconato de cálcio 10%", "parada emerg uti ped", 1, "Ampola 10% — 10 mL (1 g; ≈0,45 mEq/mL de Ca++)", "Não se aplica", "EV lento direto ou diluir em 50–100 mL SF/SG conforme indicação", "100 mg/mL direto; 10–20 mg/mL diluído", "Lento: 10 mL em 10 min (com pulso); na parada com indicação, conforme comando médico", "Em infusão: sim", "Via exclusiva no momento; NÃO misturar com bicarbonato/fosfato/ceftriaxona", "18–20G; central preferível", "Uso imediato", "Monitor ECG: bradicardia se rápido. Não é rotina na parada — indicação específica (hipercalemia, hipocalcemia, intoxicação por bloqueador de cálcio)."], ["Haloperidol", "emerg", 0, "Ampola 5 mg/mL — 1 mL", "Não se aplica", "IM direto ou EV lento diluído em 10 mL SF conforme prescrição (conferir bula da marca)", "0,5 mg/mL diluído", "EV lento", "Não", "Não exclusivo", "20–22G", "Uso imediato; proteger da luz", "Prolonga QT: ECG, corrigir K+/Mg++. Sintomas extrapiramidais."], ["Heparina sódica", "uti emerg", 1, "Frasco 5.000 UI/mL — 5 mL (25.000 UI)", "Não se aplica", "Infusão: ex. 25.000 UI em 250 mL SF 0,9% ou SG 5% conforme protocolo", "100 UI/mL no exemplo", "Bolus conforme prescrição; infusão contínua titulada por TTPA/protocolo", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20G ou central", "Uso imediato após diluir", "ALTA VIGILÂNCIA: dupla checagem, sangramento, plaquetas (HIT). Protamina é antídoto. Não misturar com outras drogas."], ["Hidrocortisona", "emerg ped", 0, "Frasco-ampola 100 mg e 500 mg", "2 mL (100 mg) / 4 mL (500 mg) de água/SF — conferir bula", "50–100 mL SF 0,9% ou SG 5% ou EV lento direto", "1–10 mg/mL conforme preparo", "EV lento 3–5 min ou infusão 15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Usar logo após reconstituir", "Hiperglicemia, hipertensão, retenção de sódio."], ["Insulina regular humana", "uti emerg", 1, "Frasco 100 UI/mL — 10 mL", "Não se aplica", "Infusão EV: ex. 100 UI em 100 mL SF 0,9% (1 UI/mL). SC: sem diluir", "1 UI/mL no exemplo", "Infusão contínua titulada com glicemia capilar frequente", "Infusão EV: OBRIGATÓRIA", "Via exclusiva em infusão", "20G ou central", "Trocar solução/equipo conforme protocolo (adsorve no PVC)", "ALTA VIGILÂNCIA: dupla checagem independente, conferir UI x mL. Hipoglicemia e hipocalemia. Nunca usar seringa comum para medir SC."], ["Levofloxacino", "", 0, "Bolsa pronta 5 mg/mL — 500 mg/100 mL", "Não se aplica (já vem diluído)", "Não diluir mais", "5 mg/mL", "60 min (500 mg); 90 min (750 mg)", "Recomendada", "Não exclusivo", "20–22G", "Proteger da luz", "Hipotensão se rápido. QT, tendinite, glicemia."], ["Lidocaína 2% sem vasoconstritor", "parada emerg uti", 1, "Frasco 20 mg/mL — 20 mL (400 mg)", "Não se aplica", "Parada (alternativa à amiodarona): 1–1,5 mg/kg EV direto. Infusão: ex. 2 g em 250 mL SG 5% ou SF", "20 mg/mL direto; 8 mg/mL infusão exemplo", "Bolus conforme comando; infusão 1–4 mg/min titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "18–20G", "Uso imediato", "NÃO usar lidocaína COM adrenalina EV. Toxicidade: convulsão, arritmia. Monitor ECG."], ["Meropenem", "uti ped", 0, "Frasco-ampola 500 mg e 1 g", "10 mL (500 mg) / 20 mL (1 g) de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "10 mg/mL (1 g/100 mL)", "15–30 min (infusão prolongada 3 h só com prescrição/protocolo)", "Infusão prolongada: OBRIGATÓRIA", "Não exclusivo", "20–22G", "Curta em temp. ambiente: preparar e usar logo; conferir bula", "Ajuste renal. Não misturar com outras drogas. Convulsão em dose alta/IRC."], ["Metilprednisolona", "emerg ped", 0, "Frasco-ampola 125 mg e 500 mg (+ diluente)", "Diluente próprio do frasco", "50–100 mL SF 0,9% ou SG 5%; pulsoterapia conforme prescrição", "1,25–10 mg/mL conforme dose", "15–30 min; doses altas mais lento (≥30 min)", "Recomendada em dose alta", "Não exclusivo", "20–22G", "Usar logo após reconstituir", "Hiperglicemia, hipertensão, arritmia em pulso rápido."], ["Metoclopramida", "", 0, "Ampola 5 mg/mL — 2 mL (10 mg)", "Não se aplica", "EV direto lento ou 50 mL SF", "0,2 mg/mL diluída", "EV lento ≥3 min", "Não", "Não exclusivo", "20–22G", "Uso imediato; proteger da luz", "Sintomas extrapiramidais, sobretudo jovem/criança."], ["Metronidazol", "ped", 0, "Bolsa pronta 5 mg/mL — 500 mg/100 mL", "Não se aplica (já vem diluído)", "Não diluir mais", "5 mg/mL", "30–60 min", "Não obrigatória", "Não exclusivo", "20–22G", "Proteger da luz; não refrigerar", "Não ingerir álcool. Flebite se rápido/concentrado."], ["Midazolam", "uti emerg ped", 1, "Ampola 5 mg/mL — 3/10 mL; e 1 mg/mL — 5 mL", "Não se aplica", "Bolus EV lento direto ou infusão: ex. 50 mg em 50 mL SF/SG (1 mg/mL) conforme protocolo", "5 ou 1 mg/mL bolus; 1 mg/mL infusão exemplo", "Bolus lento (1 mg em ≥2 min em idoso); infusão titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G", "Proteger da luz", "ALTA VIGILÂNCIA sedativo: depressão respiratória, sobretudo com opioide. Flumazenil disponível; monitorar."], ["Morfina", "emerg uti ped", 1, "Ampola 10 mg/mL — 1 mL; e 1 mg/mL — 2 mL", "Não se aplica", "Diluir para 1 mg/mL: 1 mL (10 mg) + 9 mL SF. Aplicar dose prescrita EV lento", "1 mg/mL após diluir", "EV lento (2–5 min por dose fracionada)", "Infusão contínua: OBRIGATÓRIA", "Não exclusivo em bolus; exclusiva em infusão", "20–22G", "Uso imediato; proteger da luz", "ALTA VIGILÂNCIA opioide: conferir concentração da ampola (10 mg/mL x 1 mg/mL). Naloxona disponível. Monitorar respiração/sedação."], ["Nitroglicerina EV", "uti emerg", 1, "Ampola 5 mg/mL — 5/10 mL", "Não se aplica", "Ex. 50 mg em 250 mL SG 5% ou SF 0,9% — frasco/equipo sem PVC se protocolo exigir", "200 mcg/mL no exemplo", "Infusão contínua titulada (mcg/min) pela PA/dor", "OBRIGATÓRIA", "Via exclusiva", "Central ou periférico calibroso", "Proteger da luz; uso imediato", "Hipotensão, cefaleia. Adsorve em PVC: concentração pode cair. Não usar se usou sildenafil recentemente — avisar médico."], ["Nitroprussiato de sódio", "uti emerg", 1, "Frasco-ampola 50 mg pó", "2 mL de SG 5% (conferir bula)", "250 mL SG 5% (preferencial)", "200 mcg/mL", "Infusão contínua titulada, início baixo", "OBRIGATÓRIA", "Via exclusiva; preferir central", "Central preferível; 20G temporário", "Proteger TOTALMENTE da luz (equipo/frasco âmbar ou alumínio); uso imediato", "Hipotensão grave se rápido. Toxicidade por cianeto em uso prolongado/dose alta. Monitor PA invasiva/contínua conforme UTI."], ["Noradrenalina (norepinefrina)", "uti emerg", 1, "Ampola 4 mL: hemitartarato 2 mg/mL = 1 mg/mL de base (4 mg base/ampola)", "Não se aplica", "Padrão central: 4 ampolas (16 mg base) + SG 5% até 250 mL. Periférico temporário: 2 ampolas até 250 mL SG 5%", "64 mcg/mL (central) ou 32 mcg/mL (periférico)", "Infusão contínua titulada (mcg/kg/min) para PAM alvo", "OBRIGATÓRIA", "Via EXCLUSIVA; central é a via definitiva", "Central; periférico temporário 18–20G em veia proximal (antecubital)", "Proteger da luz; em geral 24 h — conferir protocolo", "ALTA VIGILÂNCIA vesicante. Retirar do frasco o volume das ampolas para fechar 250 mL. Nunca bolus pela via. Extravasamento: parar, aspirar, avisar médico (fentolamina). Preferir SG 5%; SF isolado não é o diluente de escolha nas bulas."], ["Omeprazol EV", "", 0, "Frasco-ampola 40 mg + diluente próprio", "Diluente próprio (10 mL) — SOMENTE ele", "Infundir a solução reconstituída ou diluir conforme bula da marca", "4 mg/mL reconstituído", "EV lento ≥2,5 min ou infusão 20–30 min conforme bula", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato (poucas horas); proteger da luz", "Não reconstituir com SF/SG se a bula mandar diluente próprio. Não misturar com outras drogas."], ["Ondansetrona", "ped", 0, "Ampola 2 mg/mL — 2/4 mL (4/8 mg)", "Não se aplica", "EV direto lento ou 50 mL SF/SG", "0,08–0,16 mg/mL diluída", "EV lento ≥2 min (preferir 15 min em dose alta)", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato", "Prolonga QT: cuidado com outros fármacos que prolongam QT e distúrbios de K+/Mg++."], ["Oxacilina", "ped", 0, "Frasco-ampola 500 mg", "5 mL de água/SF", "50–100 mL SF 0,9% ou SG 5%", "5–10 mg/mL", "15–30 min (dose maior: até 60 min)", "Não obrigatória", "Não exclusivo", "20–22G; rodiziar veia (flebite)", "Usar logo após diluir", "Flebite frequente. Alergia a penicilina."], ["Piperacilina + tazobactam", "uti ped", 0, "Frasco-ampola 4,5 g (4 g + 0,5 g)", "20 mL de água/SF/SG (conferir bula)", "50–100 mL SF 0,9% ou SG 5%", "45–90 mg/mL", "30 min (infusão prolongada 4 h só com prescrição/protocolo)", "Infusão prolongada: OBRIGATÓRIA", "Não exclusivo; separar de aminoglicosídeo no tempo/equipo", "20–22G", "Usar logo; conferir bula", "Ajuste renal. Não misturar com aminoglicosídeo no mesmo frasco."], ["Polimixina B", "uti", 1, "Frasco-ampola 500.000 UI pó", "10 mL de água/SF/SG (conferir bula)", "300–500 mL SG 5% ou SF 0,9% conforme prescrição", "1.000–1.666 UI/mL", "60–90 min (até 2 h)", "Recomendada/obrigatória conforme protocolo", "Via exclusiva recomendada", "20G ou central", "Usar logo após diluir", "Nefro e neurotóxica: dose por kg, função renal, parestesias. Não misturar com outras drogas."], ["Propofol 1%", "uti emerg", 1, "Frasco/ampola 10 mg/mL — 20/50/100 mL (emulsão branca)", "Não se aplica", "Infundir puro ou diluir somente em SG 5% conforme bula (concentração mínima indicada)", "10 mg/mL puro", "Bolus lento ou infusão contínua titulada", "Infusão: OBRIGATÓRIA (seringa/bomba)", "Via exclusiva; técnica asséptica rigorosa", "20G ou central", "Trocar frasco/equipo em até 12 h; descartar sobra", "ALTA VIGILÂNCIA: hipotensão, depressão respiratória. Emulsão lipídica contamina fácil e soma calorias/triglicerídeos. Não misturar com outras drogas."], ["Rocurônio", "uti emerg ped", 1, "Frasco-ampola 10 mg/mL — 5 mL (50 mg) e 10 mL (100 mg)", "Não se aplica (solução pronta)", "Bolus EV direto. Infusão: diluir em SF 0,9% para 0,5–2 mg/mL — ex.: 50 mg (5 mL) + 45 mL SF 0,9% = 50 mL", "10 mg/mL (bolus); 1 mg/mL no exemplo de infusão", "Bolus EV; infusão contínua titulada pelo bloqueio neuromuscular", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI prolongado", "Diluído: iniciar logo e concluir em 24 h; frasco refrigerado (2–8 °C)", "BLOQUEADOR NEUROMUSCULAR: só com via aérea, ventilação e sedação garantidas — paciente paralisado não respira nem sinaliza dor. Monitorar bloqueio (TOF), ventilação e PA. Reversão (sugamadex/neostigmina) só conforme prescrição médica. Risco de anafilaxia: observar após o bolus."], ["Sulfato de magnésio", "parada emerg uti ped", 1, "Ampola 10% — 10 mL (1 g) e 50% — 10 mL (5 g)", "Não se aplica", "Parada com torsades: 1–2 g EV. Com pulso/eclâmpsia: diluir em 100–250 mL SF/SG conforme prescrição", "10% = 100 mg/mL; 50% = 500 mg/mL — CONFERIR %", "Com pulso: 1 g em ≥30 min (conforme indicação); eclâmpsia segue protocolo próprio", "Em infusão: sim", "Via exclusiva no momento", "18–20G", "Uso imediato", "ALTA VIGILÂNCIA eletrólito. Confundir 10% com 50% é erro clássico. Hipotensão, depressão respiratória, perda de reflexos: monitorar e ter gluconato de cálcio disponível."], ["Tenecteplase / Alteplase", "emerg uti", 1, "Tenecteplase frasco por peso; Alteplase 50 mg + diluente próprio", "Diluente próprio; alteplase 50 mg em 50 mL", "Tenecteplase: bolus EV único por peso. Alteplase: esquema de infusão conforme protocolo (IAM/AVC/TEP)", "Alteplase 1 mg/mL reconstituída", "Conforme protocolo de trombólise, com monitorização", "Alteplase em infusão: sim. Tenecteplase bolus: não", "Via EXCLUSIVA; não misturar com nenhuma droga", "18–20G; evitar punções desnecessárias", "Uso imediato após reconstituir", "ALTA VIGILÂNCIA trombolítico: risco de sangramento grave. Conferir checklist/contraindicações com médico, dupla checagem, não fazer IM nem punção arterial desnecessária."], ["Tramadol", "", 1, "Ampola 50 mg/mL — 1/2 mL (50/100 mg)", "Não se aplica", "50–100 mL SF 0,9% ou SG 5% ou EV lento diluído em 10 mL SF", "1–2 mg/mL infusão", "EV lento ou infusão 30–60 min", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato", "Náusea/vômito, tontura, convulsão e síndrome serotoninérgica. Opioide: monitorar sedação."], ["Vancomicina", "uti ped", 0, "Frasco-ampola 500 mg e 1 g", "10 mL de água para injetáveis por 500 mg (20 mL por 1 g)", "500 mg em 100 mL; 1 g em 200 mL — SF 0,9%, SG 5% ou Ringer lactato", "≈5 mg/mL no máximo (4,5 mg/mL no preparo padrão)", "500 mg em ≥60 min; 1 g em ≥120 min. Nunca passar de 10 mg/min", "Recomendada para garantir o tempo", "Preferir via exclusiva durante a infusão", "20–22G; rodiziar local; central se uso prolongado", "Diluída: 24 h temp. ambiente / 96 h refrigerada (bula padrão)", "Síndrome do homem vermelho e hipotensão se rápida/concentrada. Nefro/ototóxica: nível sérico e função renal."], ["Vasopressina", "uti emerg", 1, "Ampola 20 UI/mL — 1 mL", "Não se aplica", "Ex. 20 UI em 100 mL SF/SG (0,2 UI/mL) ou 40 UI em 100 mL conforme protocolo", "0,2–0,4 UI/mL nos exemplos", "Infusão contínua titulada (UI/min)", "OBRIGATÓRIA", "Via exclusiva; preferir central", "Central; periférico calibroso temporário", "Uso imediato; conferir protocolo", "Isquemia periférica/mesentérica, hiponatremia. Não é droga de rotina da parada. Extravasamento necrosa."],
+["Amoxicilina + clavulanato IV", "clinica ped", 0, "Frasco-ampola 1,2 g (1 g + 200 mg) e 600 mg", "20 mL de água para injetáveis (1,2 g), agitar até dissolver", "50–100 mL SF 0,9% (preferir SF; usar logo se SG 5%)", "12–24 mg/mL (1,2 g)", "Infusão 30 min; EV lento 3–4 min somente se bula da marca permitir", "Não obrigatória", "Não exclusivo", "20–22G", "Usar imediatamente após reconstituir/diluir", "Reações: alergia (urticária, anafilaxia), diarreia, náusea, alteração hepática. Observar nos primeiros minutos; se reação alérgica, parar e chamar médico. Alergia grave a penicilina: não administrar."],
+["Ampicilina + sulbactam", "clinica ped", 0, "Frasco-ampola 1,5 g e 3 g", "3,2 mL (1,5 g) / 6,4 mL (3 g) de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "15–60 mg/mL conforme dose/volume", "Infusão 15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Curta após diluir; usar logo e conferir bula", "Reações: alergia/anafilaxia, rash, diarreia, convulsão em dose alta/IRC. Não misturar com aminoglicosídeo no mesmo frasco."],
+["Azitromicina IV", "clinica ped", 0, "Frasco-ampola 500 mg", "4,8 mL de água para injetáveis (100 mg/mL)", "250 mL SF 0,9%, SG 5% ou Ringer lactato (500 mL se precisar 1 mg/mL)", "1–2 mg/mL; nunca mais concentrada", "60 min, nunca bolus", "Recomendada para garantir 60 min", "Não exclusivo", "20–22G; veia calibrosa", "Conferir bula; em geral 24 h temp. ambiente", "Reações: flebite/dor no local, náusea, diarreia, prolongamento QT e arritmia, alteração hepática. Rápida/concentrada irrita a veia. Não misturar com outras drogas no mesmo frasco."],
+["Cefalotina", "clinica ped cc", 0, "Frasco-ampola 1 g", "10 mL de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "15–30 min", "Não obrigatória", "Não exclusivo", "20–22G; rodiziar veia", "Usar logo após diluir", "Reações: flebite, alergia, nefrotoxicidade em dose alta/associação com aminoglicosídeo. Observar local da punção."],
+["Cefotaxima", "clinica ped", 0, "Frasco-ampola 500 mg e 1 g", "4 mL (500 mg) / 10 mL (1 g) de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "20–30 min; EV lento 3–5 min se bula permitir", "Não obrigatória", "Não exclusivo", "20–22G; criança 22–24G", "Usar logo após diluir", "Reações: alergia, flebite, diarreia, alteração de exames hepáticos. Não misturar com aminoglicosídeo na mesma seringa/frasco."],
+["Ceftazidima", "clinica ped uti", 0, "Frasco-ampola 1 g", "10 mL de água para injetáveis (libera CO2: aguardar clarear)", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: alergia, flebite, diarreia, neurotoxicidade se acumular na IRC. Não misturar com aminoglicosídeo no mesmo frasco; separar de vancomicina no equipo."],
+["Cefuroxima", "clinica ped cc", 0, "Frasco-ampola 750 mg e 1,5 g", "8 mL (750 mg) / 15 mL (1,5 g) de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "7,5–30 mg/mL conforme dose", "15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: alergia, flebite, diarreia. Não misturar com aminoglicosídeo na mesma seringa."],
+["Claritromicina IV", "clinica", 0, "Frasco-ampola 500 mg", "10 mL de água para injetáveis (50 mg/mL)", "250 mL SF 0,9% ou SG 5%", "2 mg/mL", "60 min, nunca bolus", "Recomendada", "Não exclusivo", "20G; veia calibrosa", "Usar logo após diluir", "Reações: flebite intensa, dor local, náusea, prolongamento QT, alteração hepática. Concentrada/rápida lesa a veia: respeitar 250 mL e 60 min."],
+["Colistina (colistimetato de sódio)", "uti clinica", 1, "Frasco-ampola 150 mg de colistina base / 4,5 milhões UI conforme marca — conferir rótulo", "2 mL de água para injetáveis, girar sem agitar forte", "50–100 mL SF 0,9% ou SG 5% conforme prescrição", "Conforme dose prescrita em mg base ou UI", "30–60 min", "Recomendada", "Via exclusiva recomendada", "20G ou central", "Usar logo após diluir", "ALTA VIGILÂNCIA: confusão mg base x UI x mg de colistimetato é erro clássico — dupla checagem com farmácia. Reações: nefrotoxicidade, parestesia, fraqueza e bloqueio neuromuscular/apneia. Monitorar função renal e respiração."],
+["Daptomicina", "clinica uti", 0, "Frasco-ampola 350 mg e 500 mg", "7 mL (350 mg) / 10 mL (500 mg) de água para injetáveis, girar e aguardar", "50 mL SF 0,9% — SOMENTE SF 0,9%", "7–10 mg/mL", "30 min", "Não obrigatória; recomendada", "Não exclusivo", "20–22G", "Conferir bula; usar logo", "SG 5% NÃO: incompatível, usar só SF 0,9%. Reações: dor/fraqueza muscular e rabdomiólise (acompanhar CPK), pneumonia eosinofílica, alergia. Avisar se dor muscular nova. Não usar para pneumonia (inativada pelo surfactante)."],
+["Ertapenem", "clinica cc", 0, "Frasco-ampola 1 g", "10 mL de água para injetáveis ou SF 0,9%", "50 mL SF 0,9% — SOMENTE SF 0,9%", "20 mg/mL", "30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Usar logo; não congelar diluído", "SG 5% NÃO: incompatível. Reações: alergia, flebite, diarreia, convulsão em IRC/dose alta. Não misturar com outras drogas."],
+["Imipenem + cilastatina", "clinica uti ped", 0, "Frasco-ampola 500 mg + 500 mg", "Reconstituir/diluir direto conforme bula da marca", "100 mL SF 0,9% ou SG 5% conforme bula", "5 mg/mL", "20–30 min (250–500 mg); 40–60 min (1 g). Se náusea, reduzir velocidade", "Recomendada", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: náusea/vômito se rápida, alergia, flebite, convulsão (dose alta, IRC, lesão de SNC). Não misturar com outras drogas."],
+["Linezolida", "clinica uti", 0, "Bolsa pronta 600 mg/300 mL (2 mg/mL)", "Não se aplica (já vem diluída)", "Não diluir mais e não adicionar outra droga à bolsa", "2 mg/mL", "30–120 min", "Recomendada", "Não exclusivo, mas nada na mesma bolsa", "20–22G", "Proteger da luz até o uso", "Reações: trombocitopenia/anemia, neuropatia em uso prolongado, síndrome serotoninérgica com antidepressivos, hipertensão com tiramina. Acompanhar hemograma."],
+["Teicoplanina", "clinica ped", 0, "Frasco-ampola 200 mg e 400 mg", "3 mL de água para injetáveis, girar suavemente (espuma: aguardar)", "50–100 mL SF 0,9%, SG 5% ou Ringer lactato", "2–8 mg/mL conforme dose", "30 min (bolus EV lento só se bula/prescrição indicarem)", "Não obrigatória", "Não exclusivo", "20–22G", "Conferir bula", "Reações: rash, febre, flebite, alteração renal/auditiva (menos que vancomicina), trombocitopenia. Reação tipo homem vermelho é rara, mas observar infusão."],
+["Tigeciclina", "clinica uti", 0, "Frasco-ampola 50 mg", "5,3 mL de SF 0,9%, SG 5% ou Ringer lactato (10 mg/mL)", "100 mL SF 0,9%, SG 5% ou Ringer lactato", "0,5 mg/mL (50 mg/100 mL)", "30–60 min", "Recomendada", "Não exclusivo; lavar via se trocar de droga", "20–22G", "Usar logo após diluir", "Reações: náusea/vômito frequentes, diarreia, alteração hepática, pancreatite. Solução deve ser amarelo/laranja; verde/preta = descartar."],
+["Aztreonam", "clinica ped", 0, "Frasco-ampola 1 g", "10 mL de água para injetáveis", "50–100 mL SF 0,9% ou SG 5%", "10–20 mg/mL", "20–60 min", "Não obrigatória", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: flebite, rash, diarreia, alteração hepática. Opção em alergia a penicilina conforme prescrição, mas ainda observar reação."],
+["Sulfametoxazol + trimetoprima IV", "clinica uti ped", 0, "Ampola 400 mg + 80 mg em 5 mL", "Não se aplica", "Cada 5 mL em 125 mL SG 5% (preferencial); restrição hídrica só conforme bula/prescrição", "3,2 mg/mL de sulfametoxazol no exemplo", "60–90 min, nunca bolus", "Recomendada", "Não exclusivo", "20–22G; veia calibrosa", "Usar logo; não refrigerar diluído", "Reações: rash grave (Stevens-Johnson), hipercalemia, piora renal, mielossupressão, flebite. Hidratar conforme prescrição, acompanhar K+ e creatinina. Se turvar/precipitar, descartar."],
+["Fluconazol", "clinica uti ped", 0, "Bolsa/frasco pronto 2 mg/mL (200 mg/100 mL)", "Não se aplica (já vem diluído)", "Não diluir mais", "2 mg/mL", "200 mg em 60 min; não passar de 200 mg/hora", "Recomendada", "Não exclusivo", "20–22G", "Não refrigerar bolsa", "Reações: náusea, cefaleia, alteração hepática, prolongamento QT. Muitas interações: conferir prescrição/farmácia."],
+["Voriconazol", "clinica uti", 0, "Frasco-ampola 200 mg", "19 mL de água para injetáveis (10 mg/mL)", "SF 0,9%, SG 5% ou Ringer lactato até 0,5–5 mg/mL", "0,5–5 mg/mL", "1–3 horas; máx. 3 mg/kg/hora, nunca bolus", "OBRIGATÓRIA / infusão controlada", "Não exclusivo; não infundir junto com sangue/eletrólitos concentrados", "20G ou central", "Usar logo após diluir", "Reações: alteração visual transitória, fotossensibilidade, alteração hepática, QT/arritmia, reação à infusão. Monitorar fígado, K+/Mg++ e ECG conforme prescrição."],
+["Micafungina", "clinica uti", 0, "Frasco-ampola 50 mg e 100 mg", "5 mL de SF 0,9% ou SG 5% por frasco, girar sem agitar", "100 mL SF 0,9% ou SG 5%", "0,5–1 mg/mL", "60 min, nunca bolus", "Recomendada", "Não exclusivo", "20–22G", "Proteger diluído da luz; usar logo", "Reações: flebite, rash/prurido, alteração hepática, reação tipo histamina se rápida. Não misturar com outras drogas."],
+["Caspofungina", "clinica uti", 0, "Frasco-ampola 50 mg e 70 mg", "10,5 mL de água para injetáveis", "250 mL SF 0,9% ou SG 5% (100 mL se restrição e bula permitir)", "0,2–0,28 mg/mL", "60 min, nunca bolus", "Recomendada", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: flebite, rash, febre, alteração hepática, reação à infusão. Não misturar com outras drogas nem diluentes com glicose se a marca proibir — conferir bula."],
+["Anfotericina B lipossomal", "clinica uti", 1, "Frasco-ampola 50 mg", "12 mL de água para injetáveis, agitar vigorosamente 30 s", "SG 5% até 1–2 mg/mL — SOMENTE SG 5%; usar filtro da bula", "1–2 mg/mL", "30–60 min (até 2 h se reação)", "OBRIGATÓRIA / infusão controlada", "Via exclusiva; lavar via com SG 5% antes/depois", "20G ou central", "Proteger da luz; conferir bula", "Não confundir com anfotericina convencional: doses diferentes. SF 0,9% e Ringer NÃO (precipita). Reações: febre/calafrios, hipotensão, nefrotoxicidade, hipocalemia/hipomagnesemia. Monitorar PA, função renal e eletrólitos."],
+["Ganciclovir", "clinica uti ped", 1, "Frasco-ampola 500 mg", "10 mL de água para injetáveis (50 mg/mL)", "100 mL SF 0,9%, SG 5% ou Ringer lactato", "5 mg/mL", "60 min, nunca bolus", "Recomendada", "Via exclusiva recomendada", "20G; veia calibrosa", "Usar logo após diluir", "Citotóxico: luvas e cuidado no preparo. Reações: neutropenia, trombocitopenia, piora renal, flebite (pH alcalino). Acompanhar hemograma e creatinina; hidratar conforme prescrição."],
+["Metotrexato", "onco clinica", 1, "Frasco 25 mg/mL e outras concentrações — conferir rótulo", "Não se aplica ou conforme apresentação", "SF 0,9% ou SG 5% conforme protocolo oncológico", "Conforme protocolo", "Bolus lento ou infusão conforme protocolo; altas doses em horas com hidratação/alcalinização", "Em infusão: OBRIGATÓRIA", "Via exclusiva", "20G ou central", "Proteger da luz", "ALTA VIGILÂNCIA oncológico. Reações: mucosite, diarreia, mielossupressão, hepatotoxicidade, nefrotoxicidade em alta dose. Resgate com folinato quando protocolado. Intratecal só apresentação sem conservante e protocolo específico — nunca improvisar."],
+["Ciclofosfamida", "onco clinica", 1, "Frasco-ampola 200 mg, 500 mg e 1 g", "Água para injetáveis ou SF 0,9% conforme bula (ex.: 25 mL para 500 mg)", "100–250 mL SF 0,9% ou SG 5% conforme protocolo", "2–10 mg/mL conforme protocolo", "30–60 min conforme dose/protocolo", "Recomendada", "Via exclusiva recomendada", "20G ou central", "Usar logo após diluir", "Reações: náusea/vômito, mielossupressão, cistite hemorrágica. Hidratação vigorosa e mesna conforme protocolo; observar urina com sangue e diurese. Citotóxico: EPI no preparo."],
+["Doxorrubicina", "onco", 1, "Frasco 2 mg/mL solução ou pó 10/50 mg", "Pó: SF 0,9% conforme bula (5 mL/10 mg)", "EV em infusão de SF 0,9% ou SG 5% em curso, ou diluir conforme protocolo", "2 mg/mL (solução)", "Bolus lento 3–5 min ou infusão curta conforme protocolo, com veia pérvia", "Conforme protocolo", "Via exclusiva; veia calibrosa e retorno venoso confirmado", "20G ou central", "Proteger da luz", "VESICANTE: extravasamento necrosa — parar imediatamente e acionar protocolo. Reações: urina vermelha esperada, náusea, mucosite, mielossupressão, cardiotoxicidade cumulativa. Citotóxico: EPI."],
+["Cisplatina", "onco", 1, "Frasco 1 mg/mL", "Não se aplica", "250–500 mL SF 0,9% com hidratação/manitol conforme protocolo", "Conforme dose/volume do protocolo", "Infusão 1–2 horas ou mais, com hidratação antes/depois", "OBRIGATÓRIA", "Via exclusiva; não usar agulha/equipo com alumínio", "20G ou central", "Proteger da luz; não refrigerar", "Reações: vômitos intensos, nefrotoxicidade, ototoxicidade, neuropatia, perda de Mg++/K+. Garantir hidratação e diurese do protocolo; acompanhar creatinina e eletrólitos. Citotóxico: EPI."],
+["Carboplatina", "onco", 1, "Frasco 10 mg/mL", "Não se aplica", "SG 5% ou SF 0,9% até 0,5–2 mg/mL conforme protocolo", "0,5–2 mg/mL", "15–60 min conforme protocolo", "Recomendada", "Via exclusiva recomendada; evitar alumínio", "20G ou central", "Proteger da luz; usar logo", "Reações: mielossupressão (plaquetas), náusea/vômito, piora renal, alergia. Dose calculada por função renal (AUC): dupla checagem. Citotóxico: EPI."],
+["Paclitaxel", "onco", 1, "Frasco 6 mg/mL concentrado", "Não se aplica", "250–500 mL SF 0,9% ou SG 5% em frasco/bolsa SEM PVC, equipo sem PVC com filtro 0,22 micra", "0,3–1,2 mg/mL", "3 horas (ou 24 h conforme protocolo), nunca bolus", "OBRIGATÓRIA", "Via exclusiva", "20G ou central", "Usar logo após diluir", "Reações: hipersensibilidade grave (pré-medicação obrigatória conforme protocolo), hipotensão/bradicardia, neuropatia, mielossupressão. Monitorar primeiros minutos. PVC libera plastificante: só material sem PVC."],
+["Vincristina", "onco ped", 1, "Frasco-ampola 1 mg/mL — 1 ou 2 mL", "Não se aplica (solução pronta)", "Minibolsa de 25 mL (criança) a 50 mL (adulto) SF 0,9% ou SG 5% conforme protocolo de segurança; concentração final da bula 0,01–1 mg/mL", "Conforme minibolsa/protocolo", "Infusão EV curta conforme protocolo, com veia pérvia", "Recomendada", "Via EXCLUSIVA EV; rotular: SOMENTE EV — INTRATECAL É FATAL", "20–22G ou central", "Proteger da luz; usar logo", "NUNCA intratecal, IM ou SC: intratecal é fatal. Nunca deixar seringa de vincristina junto de material de punção lombar. VESICANTE. Reações: constipação/íleo, neuropatia periférica, dor mandibular, SIADH. Citotóxico: EPI e dupla checagem."],
+["Fluorouracil (5-FU)", "onco", 1, "Ampola/frasco 50 mg/mL", "Não se aplica", "SF 0,9% ou SG 5% conforme protocolo (bolus ou infusão contínua)", "Conforme protocolo", "Bolus lento ou infusão contínua em bomba/elastômero conforme protocolo", "Infusão contínua: OBRIGATÓRIA", "Via exclusiva; central em infusão contínua", "20G ou central (contínua)", "Proteger da luz", "Reações: mucosite, diarreia, mielossupressão, síndrome mão-pé, espasmo coronariano/dor torácica. Toxicidade grave pode indicar deficiência de DPD: avisar médico. Citotóxico: EPI."],
+["Folinato de cálcio (leucovorina)", "onco clinica", 0, "Frasco-ampola 50 mg e 300 mg", "5 mL (50 mg) de água para injetáveis", "100 mL SF 0,9% ou SG 5%", "0,5 mg/mL (50 mg/100 mL)", "Infusão 15–30 min; velocidade pelo cálcio: não passar de 160 mg/min de folinato", "Recomendada", "Não misturar na mesma bolsa com fluorouracil", "20–22G", "Usar logo após diluir", "Reações: alergia rara, náusea. Rápida demais: risco pelo cálcio (arritmia). Não confundir com ácido fólico nem com resgate fora do horário do protocolo."],
+["Ocitocina", "obst emerg", 1, "Ampola 5 UI/mL — 1 mL (também 10 UI/mL: conferir rótulo)", "Não se aplica", "Indução: 5 UI em 500 mL SF 0,9% (SG 5% ou Ringer lactato conforme bula/protocolo). Hemorragia pós-parto: conforme protocolo", "10 miliUI/mL no exemplo de indução", "Infusão titulada em bomba (miliUI/min); bolus EV somente lento e conforme protocolo", "OBRIGATÓRIA na indução/condução", "Via exclusiva recomendada; nunca no mesmo equipo de sangue/plasma", "18–20G", "Uso imediato após diluir", "ALTA VIGILÂNCIA obstétrica. Rápida: hipotensão, taquicardia reflexa, hipertonia uterina, sofrimento fetal e ruptura uterina. Monitorar contrações, BCF e PA; reduzir/parar e chamar obstetra se taquissistolia."],
+["Metilergometrina (metilergonovina)", "obst emerg", 1, "Ampola 0,2 mg/mL — 1 mL", "Não se aplica", "IM direto preferencial; EV somente lento, diluída em 5 mL SF 0,9% e com monitor, conforme prescrição", "0,04 mg/mL diluída", "IM lento; EV em pelo menos 1 min", "Não", "Não exclusivo", "20–22G se EV", "Proteger da luz e refrigerar conforme bula", "Reações: hipertensão grave, cefaleia, náusea, vasoespasmo. Evitar em hipertensão/pré-eclâmpsia e cardiopatia salvo decisão médica. Monitorar PA."],
+["Hidralazina IV", "obst emerg clinica", 0, "Ampola 20 mg/mL — 1 mL", "Não se aplica", "EV direto lento sem diluir ou diluir em SF 0,9% conforme prescrição", "20 mg/mL direto", "EV lento em 3–5 min, com PA seriada", "Não em bolus; infusão só com prescrição/protocolo", "Não exclusivo", "20–22G", "Uso imediato", "SG 5% NÃO é diluente de escolha (incompatibilidade descrita): usar SF 0,9% se diluir. Reações: hipotensão, taquicardia reflexa, cefaleia, rubor. Em gestante, monitorar PA e BCF."],
+["Betametasona IM", "obst ped", 0, "Ampola suspensão 6 mg/mL (fosfato + acetato) conforme marca", "Não se aplica", "NÃO DILUIR e NÃO EV: IM profunda", "Suspensão pronta", "IM lento", "NÃO", "IM EXCLUSIVO — nunca EV", "Agulha IM adequada", "Uso imediato; agitar", "Reações: hiperglicemia materna, elevação de PA, dor local. Suspensão leitosa: se entrar EV por erro, avisar médico imediatamente."],
+["Imunoglobulina anti-D (Rh)", "obst", 0, "Seringa/frasco 300 mcg (1.500 UI) conforme marca", "Não se aplica", "NÃO DILUIR: IM (algumas apresentações permitem EV: só se bula da marca disser)", "Pronta para uso", "IM lento no deltoide/glúteo conforme bula", "NÃO", "IM conforme bula da marca", "Agulha IM adequada", "Refrigerada; atingir temp. ambiente conforme bula", "Reações: dor local, febre, alergia rara. Conferir tipagem Rh, consentimento e registro do lote; é hemoderivado. Não aplicar no recém-nascido."],
+["Terbutalina", "obst emerg ped", 0, "Ampola 0,5 mg/mL — 1 mL", "Não se aplica", "SC direto; EV somente diluída em SG 5% ou SF 0,9% e em bomba, conforme prescrição", "Conforme prescrição", "SC lento; infusão EV titulada", "Infusão EV: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G", "Uso imediato", "Reações: taquicardia, tremor, hiperglicemia, hipocalemia, edema pulmonar (sobretudo em gestante com corticoide/líquidos). Monitorar FC, PA, glicemia e K+."],
+["Etomidato", "cc emerg uti", 1, "Ampola 2 mg/mL — 10 mL (20 mg)", "Não se aplica", "NÃO DILUIR: EV direto lento", "2 mg/mL", "Bolus EV em 30–60 segundos", "NÃO", "Via exclusiva no momento", "20G; veia calibrosa", "Uso imediato", "Reações: dor à injeção, mioclonia, náusea/vômito, supressão adrenal (mesmo dose única). Só com via aérea e monitorização prontos."],
+["Tiopental sódico", "cc emerg", 1, "Frasco-ampola 500 mg e 1 g pó", "Água para injetáveis até 25 mg/mL (2,5%): 20 mL para 500 mg", "Não diluir para infusão salvo protocolo; EV direto lento", "25 mg/mL", "EV lento fracionado conforme prescrição", "Infusão (coma barbitúrico): OBRIGATÓRIA", "Via exclusiva; veia calibrosa", "18–20G", "Usar logo após reconstituir", "Solução alcalina: extravasamento necrosa; injeção intra-arterial é emergência. Reações: hipotensão, depressão respiratória, laringoespasmo. Só com via aérea garantida."],
+["Suxametônio (succinilcolina)", "cc emerg", 1, "Frasco-ampola 100 mg pó ou ampola pronta conforme marca", "Pó: 10 mL de água para injetáveis ou SF 0,9% (10 mg/mL)", "Bolus EV direto; infusão só em centro cirúrgico com protocolo", "10 mg/mL", "Bolus EV rápido conforme prescrição", "Infusão: OBRIGATÓRIA", "Via exclusiva no momento", "20G", "Refrigerado conforme bula; usar logo após reconstituir", "BLOQUEADOR: só com via aérea/ventilação. Reações: fasciculações, hipercalemia (queimado, trauma medular, imobilização prolongada), bradicardia, hipertermia maligna. Ter dantroleno e suporte no CC."],
+["Cisatracúrio", "cc uti", 1, "Ampola 2 mg/mL — 5/10 mL", "Não se aplica (solução pronta)", "Bolus EV direto. Infusão: SF 0,9% ou SG 5% para 0,1–2 mg/mL conforme protocolo", "2 mg/mL bolus; infusão conforme preparo", "Bolus EV; infusão contínua titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI", "Refrigerado; não congelar", "BLOQUEADOR NEUROMUSCULAR: só com ventilação e sedação. Menos liberação de histamina que atracúrio. Monitorar bloqueio (TOF), ventilação e PA."],
+["Neostigmina", "cc emerg", 1, "Ampola 0,5 mg/mL — 1 mL", "Não se aplica", "EV lento direto ou diluir em 10 mL SF 0,9%", "0,05 mg/mL diluída", "EV lento em 1–2 min, com atropina/glicopirrolato conforme prescrição", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Reações colinérgicas: bradicardia, broncoespasmo, salivação, cólica, diarreia. Monitorar FC/ECG e força muscular; antídoto muscarínico pronto."],
+["Sugamadex", "cc", 1, "Frasco 100 mg/mL — 2 mL (200 mg)", "Não se aplica", "Bolus EV direto; se diluir, SF 0,9% até 10 mg/mL conforme bula", "100 mg/mL direto", "Bolus EV em 10 segundos conforme prescrição", "NÃO", "Via exclusiva no momento", "20G", "Uso imediato", "Reações: anafilaxia, bradicardia grave, broncoespasmo. Monitorar ECG/PA e recuperação neuromuscular. Interfere com anticoncepcional hormonal: orientar conforme bula."],
+["Flumazenil", "emerg cc uti", 1, "Ampola 0,1 mg/mL — 5 mL (0,5 mg)", "Não se aplica", "EV direto lento titulado; infusão em SF 0,9% ou SG 5% somente com prescrição", "0,1 mg/mL direto", "Doses fracionadas a cada 1 min conforme prescrição", "Infusão: sim", "Não exclusivo", "20–22G", "Uso imediato", "Antídoto de benzodiazepínico. Reações: ressedação (meia-vida curta: observar), convulsão em dependente/intoxicação mista com tricíclico, agitação. Não substitui suporte ventilatório."],
+["Naloxona", "emerg cc uti ped", 1, "Ampola 0,4 mg/mL — 1 mL", "Não se aplica", "EV direto titulado; infusão: diluir em SF 0,9% ou SG 5% conforme prescrição", "0,4 mg/mL direto", "Bolus fracionado a cada 2–3 min conforme resposta", "Infusão: OBRIGATÓRIA", "Não exclusivo em bolus; exclusiva em infusão", "20–22G; IO/IM/intranasal conforme protocolo", "Uso imediato", "Antídoto opioide. Reações: renarcotização (observar horas), síndrome de abstinência aguda, edema pulmonar raro, arritmia. Titular para respirar, não necessariamente acordar totalmente."],
+["Remifentanila", "cc uti", 1, "Frasco-ampola 1 mg, 2 mg e 5 mg pó", "1 mL de água/SF/SG por mg (1 mg/mL)", "SF 0,9% ou SG 5% para 20–250 mcg/mL conforme protocolo", "20–250 mcg/mL", "Somente infusão contínua titulada; bolus só em anestesia conforme prescrição", "OBRIGATÓRIA", "Via EXCLUSIVA; nunca na mesma via de sangue", "20G ou central", "Usar logo após diluir", "ALTA VIGILÂNCIA opioide ultracurto. Rápida: rigidez torácica, bradicardia, hipotensão e apneia. Ao parar, analgesia acaba em minutos: planejar analgesia de transição. Naloxona disponível."],
+["Sufentanila", "cc uti", 1, "Ampola 5 mcg/mL e 50 mcg/mL — conferir concentração", "Não se aplica", "Bolus EV lento ou infusão em SF 0,9%/SG 5% conforme protocolo", "Conforme apresentação/protocolo", "Bolus lento; infusão titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20G ou central", "Uso imediato; proteger da luz", "ALTA VIGILÂNCIA opioide potente: conferir mcg x mL em dupla checagem. Depressão respiratória, rigidez torácica se rápida, bradicardia. Naloxona disponível."],
+["Paracetamol IV", "cc clinica ped", 0, "Frasco/bolsa pronta 10 mg/mL — 100 mL (1 g)", "Não se aplica (já vem diluído)", "Não diluir mais", "10 mg/mL", "15 min, nunca bolus", "Recomendada para garantir 15 min", "Não exclusivo", "20–22G", "Uso imediato após abrir", "Reações: hipotensão se rápida, alteração hepática em dose excessiva. Somar paracetamol de todas as vias/combinações; dose por kg em criança e baixo peso."],
+["Cetorolaco", "cc emerg clinica", 0, "Ampola 30 mg/mL — 1 mL", "Não se aplica", "EV direto lento ou IM; pode diluir em 10 mL SF 0,9%", "3 mg/mL diluído", "EV em pelo menos 15 segundos; preferir 1–2 min", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Reações: sangramento, lesão renal, úlcera, broncoespasmo em sensível a AINE. Uso curto; evitar em IRC, idoso desidratado e pós-operatório com risco hemorrágico sem orientação."],
+["Dimenidrinato", "emerg clinica obst", 0, "Ampola 50 mg/mL — 1 mL (associações variam: conferir rótulo)", "Não se aplica", "Diluir em 10 mL SF 0,9% para EV lento ou IM direto", "5 mg/mL diluído", "EV lento em 2–3 min", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Reações: sonolência intensa, boca seca, retenção urinária, hipotensão. Risco de queda: acompanhar paciente. Associações com piridoxina/frutose mudam a conta: ler rótulo."],
+["Prometazina", "emerg clinica cc", 1, "Ampola 25 mg/mL — 2 mL (50 mg)", "Não se aplica", "IM profundo preferencial. EV somente se prescrição expressa: diluir em 10–20 mL SF 0,9% e infundir lento em veia calibrosa", "2,5–5 mg/mL diluída", "EV lento em 3–5 min; nunca SC ou intra-arterial", "Não", "Veia calibrosa; parar se dor/ardor", "20G se EV", "Proteger da luz", "VESICANTE tecidual: extravasamento e injeção intra-arterial causam necrose/gangrena. Reações: sedação, hipotensão, sintomas extrapiramidais, depressão respiratória em criança pequena."],
+["Droperidol", "cc emerg", 1, "Ampola 2,5 mg/mL — 1 mL", "Não se aplica", "EV direto lento ou diluir em SF 0,9% conforme prescrição", "2,5 mg/mL direto", "EV lento em 2–3 min", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Reações: prolongamento QT e torsades, hipotensão, sintomas extrapiramidais, sedação. ECG e K+/Mg++ conforme prescrição; cuidado com outros fármacos que prolongam QT."],
+["Clonidina IV", "cc uti clinica", 1, "Ampola 150 mcg/mL — 1 mL", "Não se aplica", "Diluir em 10 mL SF 0,9% para EV lento ou infusão conforme protocolo", "15 mcg/mL diluída", "EV lento em 10 min; infusão titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em UTI", "Uso imediato", "Reações: hipotensão, bradicardia, sedação, boca seca; hipertensão rebote se suspender abruptamente uso crônico. Monitorar PA/FC. Não confundir apresentação para uso epidural."],
+["Metoprolol IV", "emerg uti clinica", 1, "Ampola 1 mg/mL — 5 mL (5 mg)", "Não se aplica", "NÃO DILUIR para bolus: EV direto lento fracionado", "1 mg/mL", "1 mg/min, com PA/FC/ECG entre doses", "NÃO em bolus", "Não exclusivo", "20–22G", "Uso imediato", "Reações: bradicardia, hipotensão, broncoespasmo, piora de insuficiência cardíaca. Não associar verapamil/diltiazem IV sem comando médico. Ter atropina e suporte prontos."],
+["Esmolol", "uti emerg cc", 1, "Ampola/frasco 10 mg/mL (100 mg/10 mL e 250 mg/10 mL: conferir)", "Não se aplica ou conforme apresentação", "SF 0,9%, SG 5% ou Ringer lactato para 10 mg/mL conforme protocolo", "10 mg/mL", "Bolus de ataque (se prescrito) + infusão titulada em mcg/kg/min", "OBRIGATÓRIA", "Via exclusiva", "20G ou central", "Uso imediato", "Betabloqueador ultracurto. Reações: hipotensão, bradicardia, broncoespasmo, flebite se concentrado. Efeito passa em minutos ao reduzir/parar, mas monitorar PA/FC contínuos."],
+["Verapamil IV", "emerg uti", 1, "Ampola 2,5 mg/mL — 2 mL (5 mg)", "Não se aplica", "EV direto lento sem diluir", "2,5 mg/mL", "5–10 mg em 2–3 min, com ECG/PA", "NÃO em bolus", "Não exclusivo", "20–22G", "Uso imediato", "Reações: hipotensão, bradicardia, bloqueio AV, piora de IC. Não usar junto com betabloqueador IV nem em WPW com FA sem comando médico. Cálcio e suporte prontos."],
+["Diltiazem IV", "emerg uti", 1, "Frasco-ampola 25 mg e 50 mg pó", "5 mL (25 mg) / 10 mL (50 mg) de água para injetáveis ou SF 0,9%", "Bolus direto reconstituído ou infusão em 100–250 mL SF 0,9%/SG 5%", "5 mg/mL reconstituído; infusão conforme preparo", "Bolus em 2 min; infusão titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20G ou central", "Usar logo após diluir", "Reações: hipotensão, bradicardia, bloqueio AV, piora de IC. Monitorar ECG/PA. Não associar betabloqueador IV sem comando."],
+["Digoxina IV", "clinica uti ped", 1, "Ampola 0,25 mg/mL — 2 mL (0,5 mg)", "Não se aplica", "Diluir em 4 vezes o volume com SF 0,9%, SG 5% ou água para injetáveis, ou EV direto lento conforme bula", "0,05 mg/mL diluída no exemplo", "EV lento em pelo menos 5 min", "Não", "Não exclusivo", "20–22G", "Uso imediato", "ALTA VIGILÂNCIA: janela estreita. Toxicidade: náusea, visão amarelada, arritmias e bloqueio AV; piora com hipocalemia/hipomagnesemia e IRC. Conferir K+, função renal e ECG antes."],
+["Milrinona", "uti emerg", 1, "Ampola 1 mg/mL — 10 mL (10 mg)", "Não se aplica", "SF 0,9% ou SG 5% para 200 mcg/mL (ex.: 10 mg em 50 mL)", "200 mcg/mL no exemplo", "Infusão contínua titulada; bolus de ataque só com prescrição e monitor", "OBRIGATÓRIA", "Via exclusiva", "Central preferível; periférico calibroso temporário", "Uso imediato", "Reações: hipotensão, arritmias ventriculares, trombocitopenia. Ajuste renal importante; meia-vida longa na IRC. Monitorar PA/ECG e plaquetas."],
+["Isossorbida IV (dinitrato)", "uti emerg clinica", 1, "Ampola 10 mg/10 mL (1 mg/mL)", "Não se aplica", "SF 0,9% ou SG 5% conforme protocolo, material compatível com nitrato", "Conforme preparo do protocolo", "Infusão contínua titulada pela PA/dor", "OBRIGATÓRIA", "Via exclusiva", "Central ou periférico calibroso", "Proteger da luz; uso imediato", "Reações: hipotensão, cefaleia, taquicardia reflexa, tolerância. Não usar se sildenafil/tadalafila recente: avisar médico. Adsorção em PVC pode reduzir dose: seguir protocolo de material."],
+["Pantoprazol IV", "clinica emerg uti", 0, "Frasco-ampola 40 mg", "10 mL de SF 0,9%", "EV lento direto reconstituído ou 100 mL SF 0,9%, SG 5% ou Ringer lactato", "4 mg/mL reconstituído; 0,4 mg/mL em 100 mL", "EV lento em 2–5 min ou infusão 15 min conforme bula", "Não obrigatória", "Não exclusivo; lavar via com SF entre drogas", "20–22G", "Usar logo após reconstituir", "Reações: cefaleia, diarreia, hipomagnesemia em uso prolongado, alergia rara. Não misturar com outras drogas na mesma seringa/bolsa."],
+["Famotidina IV", "clinica uti", 0, "Ampola 10 mg/mL — 2 mL (20 mg)", "Não se aplica", "Diluir em 5–10 mL SF 0,9% ou SG 5% para EV lento, ou 100 mL para infusão", "2–4 mg/mL diluída", "EV lento em pelo menos 2 min ou infusão 15–30 min", "Não obrigatória", "Não exclusivo", "20–22G", "Uso imediato", "Reações: cefaleia, tontura, confusão em idoso/IRC, bradicardia se rápida. Ajuste renal."],
+["Octreotida", "clinica uti emerg", 0, "Ampola 0,1 mg/mL — 1 mL (100 mcg)", "Não se aplica", "SC direto ou infusão EV em SF 0,9%/SG 5% conforme prescrição", "Conforme prescrição", "SC lento; infusão contínua titulada", "Infusão: OBRIGATÓRIA", "Via exclusiva em infusão", "20–22G; central em infusão prolongada", "Refrigerada; atingir temp. ambiente conforme bula", "Reações: bradicardia, hiper/hipoglicemia, cólica, diarreia, cálculos biliares em uso prolongado. Monitorar FC e glicemia."],
+["Terlipressina", "uti emerg clinica", 1, "Frasco-ampola 1 mg + diluente", "Diluente próprio (5 mL) conforme bula", "EV direto lento sem diluir mais", "0,2 mg/mL reconstituída", "Bolus EV lento em 1–2 min", "NÃO", "Não exclusivo", "20G ou central", "Uso imediato após reconstituir", "Reações: isquemia periférica/mesentérica/miocárdica, bradicardia, hiponatremia, necrose cutânea. Monitorar extremidades, PA, FC, sódio e balanço hídrico."],
+["Desmopressina IV", "clinica cc ped", 1, "Ampola 4 mcg/mL — 1 mL", "Não se aplica", "Diluir em 50 mL SF 0,9% (criança: 10–25 mL conforme prescrição)", "0,08 mcg/mL no exemplo adulto", "Infusão 15–30 min", "Recomendada", "Não exclusivo", "20–22G", "Uso imediato", "Reações: hiponatremia e convulsão por retenção de água, cefaleia, rubor, variação de PA. Controlar líquidos e sódio conforme prescrição."],
+["Glucagon", "emerg clinica ped", 1, "Frasco-ampola 1 mg + diluente próprio", "Diluente próprio (1 mL)", "IM, SC ou EV lento sem diluir mais; infusão só com prescrição/protocolo", "1 mg/mL", "EV lento em 1 min; IM/SC conforme prescrição", "Infusão: sim", "Não exclusivo", "20–22G se EV", "Uso imediato após reconstituir", "Antídoto/hipoglicemia quando sem acesso. Reações: náusea/vômito (risco de aspiração), hiperglicemia, hipertensão. Rechecar glicemia e oferecer carboidrato quando acordar e puder engolir."],
+["Imunoglobulina humana IV", "clinica uti ped", 1, "Frasco pronto 50 mg/mL (5%) ou 100 mg/mL (10%): conferir marca", "Não se aplica", "NÃO DILUIR e não misturar com outra droga; equipo próprio conforme bula", "50 ou 100 mg/mL", "Iniciar lento e aumentar por etapas conforme bula, com sinais vitais", "Recomendada/obrigatória conforme protocolo", "Via exclusiva", "20G; veia calibrosa", "Refrigerada conforme marca; não agitar", "Reações: febre, calafrios, cefaleia, hipotensão, anafilaxia (deficiência de IgA), lesão renal, trombose, meningite asséptica. Hidratar conforme prescrição e monitorar diurese/creatinina."],
+["Tiamina (vitamina B1) IV/IM", "clinica emerg", 0, "Ampola 100 mg/mL — 1 mL e outras", "Não se aplica", "IM direto ou diluir em 100 mL SF 0,9%/SG 5% para EV lento conforme prescrição", "1 mg/mL em 100 mL no exemplo", "EV lento em 30 min; IM lento", "Não obrigatória", "Não exclusivo", "20–22G", "Proteger da luz; uso imediato", "Reações: alergia/anafilaxia rara, sobretudo EV rápida. Em alcoolismo/desnutrição, dar tiamina antes de glicose conforme prescrição."],
+["Vitamina K (fitomenadiona)", "clinica emerg ped", 1, "Ampola 10 mg/mL — 1 mL (EV/IM conforme apresentação)", "Não se aplica", "EV: diluir em 50–100 mL SF 0,9% ou SG 5%. IM: direto sem diluir", "0,1–0,2 mg/mL diluída", "EV lento em 15–30 min; nunca bolus rápido", "Recomendada para garantir o tempo", "Não exclusivo", "20–22G", "Proteger da luz; uso imediato", "EV rápida: reação anafilactoide, hipotensão e parada. Reações: rubor, dor local; IM em anticoagulado pode dar hematoma. Efeito na coagulação leva horas: não substitui concentrado de complexo protrombínico na emergência."],
+["Cloreto de sódio 20% (hipertônico)", "uti emerg", 1, "Ampola 20% — 10 mL (34 mEq de Na+ por ampola aprox.)", "Não se aplica", "SEMPRE DILUIR conforme prescrição, em geral em SG 5% ou água para injetáveis para concentração-alvo; central preferível", "Conforme prescrição/concentração-alvo", "Infusão lenta controlada, nunca bolus", "OBRIGATÓRIA", "Via exclusiva; central preferível", "Central; periférico só temporário e diluído", "Uso imediato após preparo", "ALTA VIGILÂNCIA eletrólito. Correção rápida de hiponatremia pode causar desmielinização osmótica. Monitorar sódio seriado, neurologia, PA e balanço hídrico. Dupla checagem da conta."],
+["Fosfato de potássio", "uti clinica", 1, "Ampola 2 mEq/mL de K+ e 1,1 mmol/mL de fosfato conforme marca — conferir rótulo", "Não se aplica", "SEMPRE DILUIR em SF 0,9% ou SG 5% conforme prescrição (ex.: em 250–500 mL)", "Conforme prescrição", "Infusão lenta em bomba; velocidade pelo potássio e pelo fosfato da prescrição", "OBRIGATÓRIA", "Via exclusiva recomendada; central se concentrado", "20G periférico diluído ou central", "Uso imediato após preparo", "ALTA VIGILÂNCIA: contém potássio — nunca bolus, risco de arritmia/parada. Precipita com cálcio: não misturar nem correr junto com solução com cálcio/Ringer sem farmácia confirmar. Monitorar ECG, K+, fosfato, cálcio e função renal."],
+["Azul de metileno", "uti emerg", 1, "Ampola 10 mg/mL — 5/10 mL (1%)", "Não se aplica", "Diluir em SG 5% conforme prescrição/protocolo (ex.: em 250–500 mL)", "Conforme prescrição", "EV lento em 20–30 min, nunca bolus rápido", "Recomendada", "Via exclusiva recomendada", "20G ou central", "Proteger da luz", "Antídoto de meta-hemoglobinemia e vasoplegia conforme protocolo. Reações: urina azul-esverdeada esperada, náusea, hipertensão, síndrome serotoninérgica com antidepressivos, hemólise em deficiência de G6PD. Interfere na oximetria de pulso."],
+["Deferoxamina", "emerg clinica ped", 1, "Frasco-ampola 500 mg", "5 mL de água para injetáveis (100 mg/mL)", "SF 0,9%, SG 5% ou Ringer lactato conforme prescrição", "Conforme prescrição", "Infusão EV lenta (máx. 15 mg/kg/hora nas primeiras horas conforme protocolo); IM também", "OBRIGATÓRIA em infusão", "Via exclusiva recomendada", "20–22G", "Usar logo após diluir", "Antídoto de ferro. Rápida: hipotensão e taquicardia. Reações: urina avermelhada, alteração visual/auditiva em uso prolongado, infecção por Yersinia. Monitorar PA e diurese."],
+["Biperideno", "emerg clinica", 0, "Ampola 5 mg/mL — 1 mL", "Não se aplica", "IM direto ou EV lento sem diluir conforme prescrição", "5 mg/mL", "EV lento em 2–3 min; IM lento", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Anticolinérgico para sintomas extrapiramidais. Reações: boca seca, retenção urinária, confusão, taquicardia, hipertermia. Cuidado em idoso, glaucoma e hiperplasia prostática."],
+["Difenidramina IV", "emerg clinica cc", 0, "Ampola 50 mg/mL — 1 mL", "Não se aplica", "Diluir em 10 mL SF 0,9% para EV lento ou IM direto", "5 mg/mL diluída", "EV lento em 2–3 min", "Não", "Não exclusivo", "20–22G", "Uso imediato", "Reações: sedação intensa, boca seca, retenção urinária, hipotensão, confusão em idoso. Risco de queda; não é substituto de adrenalina na anafilaxia."],
+["Levetiracetam IV", "emerg uti clinica ped", 0, "Frasco-ampola 500 mg/5 mL (100 mg/mL)", "Não se aplica (solução concentrada)", "100 mL SF 0,9%, SG 5% ou Ringer lactato (criança: volume menor, máx. 15 mg/mL)", "5 mg/mL (500 mg/100 mL); máx. 15 mg/mL", "Infusão 15 min", "Recomendada para garantir 15 min", "Não exclusivo", "20–22G", "Diluído: usar em até 24 h conforme bula consultada", "Reações: sonolência, tontura, irritabilidade/agitação, alteração de comportamento. Ajuste renal. Não administrar concentrado sem diluir."],
+["Valproato de sódio IV", "emerg uti clinica ped", 1, "Frasco-ampola 100 mg/mL — 4/5 mL conforme marca", "Não se aplica ou conforme apresentação", "50–100 mL SF 0,9%, SG 5% ou Ringer lactato", "Conforme dose/volume", "60 min; não passar de 20 mg/min", "Recomendada", "Não exclusivo", "20–22G", "Usar logo após diluir", "Reações: náusea, tremor, sonolência, hepatotoxicidade, pancreatite, trombocitopenia, hiperamonemia. Evitar em gestante e hepatopatia salvo decisão médica. Acompanhar fígado, plaquetas e amônia se indicado."],
+["Lacosamida IV", "emerg uti clinica", 0, "Frasco 10 mg/mL — 20 mL (200 mg)", "Não se aplica", "Pode infundir puro ou diluir em SF 0,9%, SG 5% ou Ringer lactato", "10 mg/mL puro ou menor diluída", "15–60 min (usualmente 30–60 min)", "Recomendada", "Não exclusivo", "20–22G", "Uso imediato após abrir/diluir", "Reações: tontura, náusea, diplopia, prolongamento PR e bloqueio AV, arritmia. ECG em cardiopata e com outros fármacos que prolongam PR."],
+["Clonazepam IV", "emerg uti ped", 1, "Ampola 1 mg/mL + ampola diluente próprio", "Diluente próprio da caixa", "EV lento após misturar com diluente; infusão em SF/SG somente conforme bula da marca", "0,5 mg/mL após diluente no preparo usual", "EV lento (máx. 0,5 mg/min adulto conforme bula)", "Infusão: sim", "Via exclusiva no momento", "20–22G", "Uso imediato; proteger da luz", "Benzodiazepínico potente: depressão respiratória, hipotensão, sonolência prolongada. Monitorar respiração e ter suporte ventilatório/flumazenil conforme protocolo."],
+["Levomepromazina IM", "clinica emerg", 0, "Ampola 25 mg/mL — 1 mL", "Não se aplica", "IM profundo sem diluir; EV não é via de rotina", "25 mg/mL", "IM lento", "NÃO", "IM preferencial", "Agulha IM adequada", "Proteger da luz", "Reações: hipotensão ortostática intensa, sedação, sintomas extrapiramidais, síndrome neuroléptica maligna rara. Medir PA e acompanhar ao levantar."],
+["Salbutamol IV", "emerg uti obst ped", 1, "Ampola 0,5 mg/mL — 1 mL", "Não se aplica", "Diluir em SG 5% ou SF 0,9% para infusão conforme prescrição (ex.: 5 mg em 500 mL)", "10 mcg/mL no exemplo", "Infusão contínua titulada; bolus EV somente com prescrição e monitor", "OBRIGATÓRIA em infusão", "Via exclusiva em infusão", "20G ou central", "Uso imediato", "Reações: taquicardia, tremor, hipocalemia, hiperglicemia, acidose láctica, edema pulmonar em gestante. Monitorar FC, PA, K+ e glicemia. Não confundir ampola EV com solução para nebulização."],
+["Eritropoetina alfa SC", "clinica", 0, "Seringa/frasco 2.000–10.000 UI/mL conforme marca", "Não se aplica", "NÃO DILUIR e não agitar: SC (EV somente em hemodiálise conforme prescrição)", "Pronta para uso", "SC lento", "NÃO", "SC preferencial", "Agulha SC adequada", "Refrigerada 2–8 °C; não congelar", "Reações: hipertensão, cefaleia, trombose se Hb subir rápido, dor local. Acompanhar PA, Hb e ferro conforme prescrição."],
+["Filgrastima SC", "onco clinica", 0, "Seringa/frasco 300 mcg/0,5 mL conforme marca", "Não se aplica", "NÃO DILUIR e não agitar: SC (EV somente diluída em SG 5% com albumina conforme bula/protocolo)", "Pronta para uso SC", "SC lento; infusão EV 30 min se protocolada", "Infusão EV: sim", "SC preferencial", "Agulha SC adequada", "Refrigerada 2–8 °C; não congelar", "Reações: dor óssea, cefaleia, febre, esplenomegalia/ruptura esplênica rara. Acompanhar hemograma; avisar dor abdominal esquerda intensa."],
+["Fondaparinux SC", "clinica cc", 1, "Seringa pronta 2,5 mg/0,5 mL e outras doses", "Não se aplica", "NÃO DILUIR: SC no abdome, sem aspirar", "Pronta para uso", "SC lento", "NÃO", "SC EXCLUSIVO — nunca IM", "Agulha da seringa pronta", "Uso imediato", "ALTA VIGILÂNCIA anticoagulante: sangramento. Não expulsar bolha de ar. Contraindicado/ajuste em IRC grave conforme prescrição."],
+["Protamina", "cc uti emerg", 1, "Ampola 10 mg/mL — 5 mL (50 mg)", "Não se aplica", "EV lento direto ou diluir em 50–100 mL SF 0,9%/SG 5%", "0,5–1 mg/mL diluída", "EV lento: máx. 50 mg em 10 min", "Recomendada em infusão", "Não exclusivo", "20G", "Uso imediato", "Antídoto de heparina. Rápida: hipotensão grave, bradicardia, hipertensão pulmonar. Reações: anafilaxia (alergia a peixe, vasectomia, uso prévio), sangramento se excesso. Monitorar PA/ECG e TTPA."],
+["Complexo protrombínico humano", "emerg uti cc", 1, "Frasco 500 UI + diluente próprio", "Diluente próprio (água para injetáveis) conforme bula, girar sem agitar", "EV direto reconstituído sem diluir mais, com filtro/equipo da caixa", "Conforme apresentação (ex.: 25 UI/mL)", "Velocidade da bula (em geral até 2–3 mL/min): nunca bolus rápido", "Recomendada para controlar velocidade", "Via exclusiva; não misturar com outra droga", "18–20G", "Uso imediato após reconstituir", "ALTA VIGILÂNCIA hemoderivado: trombose, alergia/anafilaxia, CIVD. Conferir indicação, dose por kg/INR, lote e consentimento conforme protocolo. Monitorar sinais vitais e sangramento."]];
+DRUGS.sort(function(a,b){return a[0].localeCompare(b[0],'pt-BR')});
+var list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count'),none=document.getElementById('none');
+var curFilter='',curLetter='',curDrug=-1,lastFocus=null;
+var favs={},recents=[];
+var POS={
+"Adrenalina":"<b>Adulto — parada:</b> 1 mg EV/IO a cada 3–5 min. <b>Infusão:</b> titulada em mcg/kg/min para a PAM alvo da prescrição. <b>Criança — parada:</b> 0,01 mg/kg EV/IO (0,1 mL/kg da solução 0,1 mg/mL), máx. 1 mg, a cada 3–5 min.",
+"Adenosina":"<b>Adulto — TSV:</b> 6 mg EV em bolus rápido; se não reverter, 12 mg; pode repetir 12 mg. <b>Criança:</b> 0,1 mg/kg (máx. 6 mg), depois 0,2 mg/kg (máx. 12 mg), sempre bolus rápido + flush.",
+"Amiodarona":"<b>Adulto — parada (FV/TV sem pulso refratária):</b> 300 mg EV/IO após o 3º choque; depois 150 mg se persistir. <b>Com pulso:</b> 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min. <b>Criança — parada:</b> 5 mg/kg EV/IO, máx. 300 mg.",
+"Atropina":"<b>Adulto — bradicardia sintomática:</b> 1 mg EV a cada 3–5 min, máx. 3 mg. <b>Criança:</b> 0,02 mg/kg EV/IO (máx. 0,5 mg na criança e 1 mg no adolescente). Não é droga de rotina da parada.",
+"Atracúrio":"<b>Adulto e criança:</b> bolus inicial 0,3–0,6 mg/kg EV (intubação em 90–120 s com 0,5–0,6 mg/kg); manutenção 0,1–0,2 mg/kg ou infusão de 0,3–0,6 mg/kg/h, titulada pelo bloqueio neuromuscular e pela prescrição.",
+"Cetamina":"<b>Cetamina (racêmica) — indução:</b> 1–2 mg/kg EV lento; manutenção em infusão titulada conforme prescrição. <b>Se o frasco for ESCETAMINA, a dose é menor</b> — confira o nome no rótulo e a prescrição antes de aspirar. Criança: dose por kg da prescrição.",
+"Dexmedetomidina":"<b>Adulto — sedação em UTI:</b> manutenção em geral de 0,2–0,7 mcg/kg/h titulada para a sedação alvo; dose de ataque de 1 mcg/kg em 10 min somente se prescrita (muitos serviços omitem o ataque).",
+"Rocurônio":"<b>Adulto e criança — intubação:</b> 0,6 mg/kg EV (sequência rápida: até 1 mg/kg conforme prescrição); manutenção 0,15 mg/kg ou infusão inicial de 0,3–0,6 mg/kg/h na 1ª hora, titulada pelo bloqueio neuromuscular.",
+"Noradrenalina":"<b>Adulto:</b> infusão contínua titulada em mcg/kg/min para a PAM alvo definida na prescrição — não existe dose fixa: quem manda é a PAM e a prescrição. Use a Calculadora para converter mcg/kg/min em mL/h.",
+"Dobutamina":"<b>Adulto:</b> infusão contínua titulada em mcg/kg/min conforme prescrição e resposta (PA, perfusão, diurese). Use a Calculadora para converter em mL/h.",
+"Dopamina":"<b>Adulto:</b> infusão contínua titulada em mcg/kg/min conforme prescrição e resposta (PA, FC, diurese). Use a Calculadora para converter em mL/h.",
+"Vasopressina":"<b>Adulto:</b> infusão contínua em UI/min conforme prescrição/protocolo do choque. Não é droga de rotina da parada.",
+"Nitroglicerina":"<b>Adulto:</b> infusão contínua titulada em mcg/min pela PA e pela dor, conforme prescrição.",
+"Nitroprussiato":"<b>Adulto:</b> infusão contínua titulada em mcg/kg/min pela PA, começando baixo, conforme prescrição e monitorização.",
+"Midazolam":"<b>Adulto:</b> bolus EV lento fracionado ou infusão contínua titulada para a sedação alvo (RASS) da prescrição. Idoso e paciente com opioide: doses menores e mais lentas.",
+"Fentanila":"<b>Adulto:</b> bolus EV lento fracionado ou infusão contínua titulada para analgesia/sedação conforme prescrição. Criança: dose por kg da prescrição.",
+"Propofol":"<b>Adulto:</b> bolus EV lento ou infusão contínua titulada para a sedação alvo da prescrição, com monitorização contínua de PA e respiração.",
+"Morfina":"<b>Adulto:</b> doses EV lentas fracionadas conforme prescrição, reavaliando dor, sedação e respiração entre as doses. Criança: dose por kg da prescrição.",
+"Insulina":"<b>Adulto:</b> infusão EV titulada pela glicemia capilar seriada e pelo protocolo do serviço (cetoacidose, hiperglicemia em UTI). Nunca ajuste sem o protocolo/prescrição na mão.",
+"Heparina":"<b>Adulto:</b> bolus e/ou infusão contínua conforme prescrição e protocolo, titulada pelo TTPA. Confira sempre UI, não mL.",
+"Furosemida":"<b>Adulto:</b> 20 mg EV lento é a dose usual inicial; doses maiores e infusão contínua conforme prescrição, PA, diurese e eletrólitos. Criança: dose por kg da prescrição.",
+"Vancomicina":"<b>Adulto e criança:</b> dose por kg e intervalo conforme prescrição, função renal e nível sérico. O preparo abaixo garante a concentração e o tempo seguros — a dose em mg vem da prescrição.",
+"Lidocaína":"<b>Adulto — parada (alternativa à amiodarona):</b> 1–1,5 mg/kg EV/IO, depois 0,5–0,75 mg/kg. <b>Infusão:</b> 1–4 mg/min titulada conforme prescrição.",
+"Bicarbonato":"Somente com indicação específica e comando médico (acidose metabólica grave, hipercalemia, intoxicação por tricíclico). Dose em mEq conforme prescrição/gasometria — não é rotina na parada.",
+"Gluconato de cálcio":"Somente com indicação específica (hipercalemia, hipocalcemia, intoxicação por bloqueador de cálcio). Dose e velocidade conforme prescrição, com monitor de ECG — não é rotina na parada.",
+"Sulfato de magnésio":"<b>Parada com torsades:</b> 1–2 g EV conforme comando. <b>Com pulso/eclâmpsia:</b> dose e velocidade pelo protocolo da indicação. Confira sempre se a ampola é 10% ou 50%.",
+"Diazepam":"<b>Adulto — crise convulsiva:</b> doses EV lentas fracionadas conforme prescrição, monitorando respiração. Criança: dose por kg da prescrição.",
+"Fenitoína":"Dose de ataque e manutenção em mg/kg conforme prescrição. O limite de segurança da enfermagem é a velocidade: máx. 50 mg/min no adulto, com monitor.",
+"Tenecteplase":"Dose única por faixa de peso (tenecteplase) ou esquema de infusão (alteplase), somente pelo protocolo de trombólise e com checklist conferido com o médico.",
+"Cloreto de potássio":"Dose em mEq, concentração e velocidade vêm da prescrição e do K+ sérico. Regra absoluta: sempre diluído, sempre em bomba, nunca bolus.",
+"Ocitocina":"<b>Indução/condução:</b> infusão em bomba titulada em miliUI/min pelas contrações e BCF, conforme protocolo obstétrico. <b>Hemorragia pós-parto:</b> dose e via pelo protocolo (EV lento e/ou infusão, ou IM). Bolus EV rápido é proibido pelo risco de hipotensão e hipertonia.",
+"Vincristina":"Dose por superfície corporal (mg/m²) do protocolo oncológico, com teto conforme protocolo. Somente EV, em minibolsa rotulada. Intratecal é fatal.",
+"Levetiracetam":"Dose e intervalo conforme prescrição e função renal; no estado de mal epiléptico, dose de ataque por kg conforme protocolo. Preparo seguro: diluir e infundir em 15 min.",
+"Naloxona":"Titular em doses fracionadas até recuperar ventilação adequada, conforme prescrição/protocolo; observar renarcotização e repetir/infundir se necessário.",
+"Flumazenil":"Doses fracionadas tituladas conforme prescrição, observando ressedação. Não usar para reverter benzodiazepínico em paciente dependente ou com convulsão tratada com benzodiazepínico sem decisão médica.",
+"Protamina":"Dose calculada pela heparina a neutralizar e pelo tempo desde a última dose, conforme prescrição. Máx. 50 mg em 10 min.",
+"Vitamina K":"Dose e via conforme INR, sangramento e prescrição. EV sempre lenta e diluída; efeito pleno leva horas.",
+"Complexo protrombínico":"Dose por kg e INR conforme protocolo de reversão de anticoagulante/sangramento grave. Conferir produto (3 ou 4 fatores) e lote.",
+"Imunoglobulina humana":"Dose total por kg dividida conforme indicação e bula da marca, com velocidade escalonada e monitorização.",
+"Cloreto de sódio 20%":"Dose, concentração final e velocidade de correção do sódio vêm da prescrição e de sódio seriado. Nunca bolus e nunca corrigir rápido sem protocolo.",
+"Fosfato de potássio":"Dose em mmol de fosfato e mEq de potássio conforme exames e prescrição. Sempre diluído e em bomba.",
+"Glicose 50%":"<b>Adulto — hipoglicemia:</b> dose EV lenta conforme prescrição/protocolo, rechecando a glicemia capilar. Criança: em geral glicose 10% em mL/kg conforme prescrição — evite 50%."
+};
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function bombaTxt(d){var b=d[8];if(/OBRIGAT/.test(b))return '<span class="yes">SIM — obrigatória.</span> '+b.replace(/OBRIGAT[ÓO]RIA\.?\s*/,'');if(/^N[ÃA]O/.test(b))return '<span class="no">NÃO.</span> '+b.replace(/^N[ÃA]O\.?\s*/,'');return b}
+function acessoTxt(d){var a=d[9];if(/exclusiv/i.test(a)&&!/n[ãa]o exclusiv/i.test(a))return '<span class="yes">SIM.</span> '+a;if(/n[ãa]o exclusiv/i.test(a))return '<span class="no">Não.</span> '+a;return a}
+function badges(d){var t=d[1],b='';if(d[2])b+='<span class="badge mav">Alta vigilância</span> ';if(t.indexOf('parada')>=0)b+='<span class="badge parada">Parada</span> ';if(t.indexOf('uti')>=0)b+='<span class="badge">UTI</span> ';if(t.indexOf('emerg')>=0)b+='<span class="badge">Emergência</span> ';if(t.indexOf('ped')>=0)b+='<span class="badge">Pediatria</span> ';if(t.indexOf('clinica')>=0)b+='<span class="badge">Clínica</span> ';if(t.indexOf('cc')>=0)b+='<span class="badge">Centro cirúrgico</span> ';if(t.indexOf('obst')>=0)b+='<span class="badge">Obstetrícia</span> ';if(t.indexOf('onco')>=0)b+='<span class="badge">Oncologia</span> ';return b}
+function posologia(d){
+ for(var k in POS){if(d[0].indexOf(k)===0)return POS[k]}
+ var ped=d[1].indexOf('ped')>=0?' <b>Criança:</b> dose em mg/kg da prescrição, sem passar da dose de adulto.':'';
+ return 'Dose, intervalo e dose máxima vêm da <b>prescrição</b> (variam por indicação, peso e função renal/hepática) — confira mg, via e horário antes de preparar. A diluição abaixo é o preparo seguro dessa dose.'+ped;
+}
+function drugBtn(i){
+ var d=DRUGS[i];
+ return '<button class="drug-btn" data-drug="'+i+'"><b>'+d[0]+(d[2]?' <span class="mavdot" title="Alta vigilância">●</span>':'')+'</b><small>'+d[6]+'</small></button>';
+}
+var AREA_ORDER={
+ parada:['Adrenalina','Amiodarona','Lidocaína','Adenosina','Atropina','Bicarbonato','Gluconato','Sulfato de magnésio'],
+ uti:['Noradrenalina','Adrenalina','Dobutamina','Dopamina','Vasopressina','Nitroglicerina','Nitroprussiato','Midazolam','Fentanila','Propofol','Dexmedetomidina','Cetamina','Morfina','Rocurônio','Atracúrio','Insulina','Heparina','Amiodarona','Furosemida','Cloreto de potássio','Vancomicina','Meropenem','Piperacilina','Cefepima','Aciclovir','Anfotericina','Polimixina','Albumina','Fenitoína','Lidocaína','Bicarbonato','Gluconato','Sulfato de magnésio','Tenecteplase'],
+ emerg:null,ped:null
+};
+function areaDrugs(area){
+ var idx=[];
+ DRUGS.forEach(function(d,i){if(d[1].split(' ').indexOf(area)>=0)idx.push(i)});
+ var order=AREA_ORDER[area];
+ if(order){idx.sort(function(a,b){
+   function rank(i){for(var j=0;j<order.length;j++){if(DRUGS[i][0].indexOf(order[j])===0)return j}return 999}
+   return rank(a)-rank(b)||DRUGS[a][0].localeCompare(DRUGS[b][0],'pt-BR');
+ })}
+ return idx;
+}
+function renderAreas(){
+ Array.prototype.forEach.call(document.querySelectorAll('.drug-grid[data-area]'),function(g){
+  g.innerHTML=areaDrugs(g.getAttribute('data-area')).map(drugBtn).join('');
+ });
+}
+function render(){
+ var term=norm(q.value.trim()),html='',n=0;
+ DRUGS.forEach(function(d,i){
+  var tags=d[1];
+  if(curLetter&&norm(d[0]).charAt(0)!==curLetter)return;
+  if(curFilter==='mav'&&!d[2])return;
+  if(curFilter==='bomba'&&!/OBRIGAT/.test(d[8]))return;
+  if(curFilter&&curFilter!=='mav'&&curFilter!=='bomba'&&tags.indexOf(curFilter)<0)return;
+  if(term&&norm(d[0]).indexOf(term)<0)return;
+  n++;html+=drugBtn(i);
+ });
+ list.innerHTML='<div class="drug-grid">'+html+'</div>';
+ count.textContent=n+' medicamento(s) — toque no nome para abrir a ficha completa. ● = alta vigilância.';
+ none.hidden=n>0;
+}
+function chipRow(id,idxs,empty){
+ var el=document.getElementById(id);
+ if(!idxs.length){el.innerHTML='<span class="empty-note">'+empty+'</span>';return}
+ el.innerHTML=idxs.map(function(i){return '<button data-drug="'+i+'">'+DRUGS[i][0]+'</button>'}).join('');
+}
+function renderHome(){
+ chipRow('favRow',Object.keys(favs).map(Number),'Toque em “Favoritar” dentro da ficha da droga para ela ficar aqui.');
+ chipRow('recentRow',recents,'As últimas fichas que você abrir aparecem aqui.');
+}
+
+var COMPAT_OV={
+"Ceftriaxona":{rl:"N",note:"Ringer lactato NÃO: o cálcio do Ringer precipita com a ceftriaxona (risco maior em neonato). Não correr junto com solução com cálcio no mesmo equipo."},
+"Fenitoína":{sf:"S",sg:"N",rl:"N",note:"Somente SF 0,9%. SG 5% e Ringer NÃO: precipita. Via exclusiva, com monitor de ECG e PA."},
+"Anfotericina B (convencional)":{sf:"N",sg:"S",rl:"N",note:"Somente SG 5%. SF 0,9% e Ringer NÃO: eletrólitos precipitam a droga. Reconstituir só com água para injetáveis."},
+"Anfotericina B lipossomal":{sf:"N",sg:"S",rl:"N",note:"Somente SG 5%. SF 0,9% e Ringer NÃO: precipitam. Lavar a via com SG 5% antes e depois."},
+"Amiodarona":{sf:"?",sg:"S",rl:"?",note:"Com pulso e em manutenção, diluir em SG 5%. Na parada, bolus direto sem diluir. SF 0,9% não é o diluente de escolha na infusão prolongada: não usar sem a farmácia confirmar."},
+"Noradrenalina":{sf:"?",sg:"S",rl:"?",note:"Diluente de escolha: SG 5%. SF 0,9% isolado e Ringer não são o padrão das bulas: não trocar sem farmácia/protocolo confirmar."},
+"Diazepam":{sf:"N",sg:"N",rl:"N",ad:"X",note:"Não diluir em soro: precipita e adsorve no equipo. EV direto lento, via exclusiva no momento."},
+"Propofol":{sf:"N",sg:"S",rl:"N",ad:"X",note:"Infundir puro; se diluir, somente em SG 5% conforme bula. SF, Ringer e água NÃO."},
+"Nitroprussiato":{sf:"?",sg:"S",rl:"?",note:"Diluir em SG 5% e proteger totalmente da luz. Outro diluente só com farmácia confirmar."},
+"Daptomicina":{sf:"S",sg:"N",rl:"?",note:"Somente SF 0,9%. SG 5% NÃO: incompatível."},
+"Ertapenem":{sf:"S",sg:"N",rl:"?",note:"Somente SF 0,9%. SG 5% NÃO: incompatível."},
+"Hidralazina":{sf:"S",sg:"N",rl:"?",note:"Se diluir, SF 0,9%. SG 5% não é diluente compatível de escolha."},
+"Omeprazol":{sf:"?",sg:"?",rl:"?",note:"Reconstituir somente com o diluente próprio. Diluição para infusão somente como a bula da marca indicar."},
+"Tenecteplase":{sf:"?",sg:"N",rl:"N",note:"Reconstituir com diluente próprio/água conforme produto e aplicar pelo protocolo de trombólise. Não misturar com SG, Ringer nem outra droga."},
+"Fosfato de potássio":{rl:"N",note:"Não correr junto com solução com cálcio (Ringer lactato, gluconato de cálcio): precipita fosfato de cálcio. Separar vias/equipos e confirmar com a farmácia."},
+"Gluconato de cálcio":{rl:"?",note:"Não misturar com bicarbonato, fosfato nem ceftriaxona no mesmo equipo (precipita). Ringer já contém cálcio: não usar como diluente sem farmácia confirmar."},
+"Bicarbonato":{rl:"?",note:"Não misturar com cálcio (precipita) nem com adrenalina (inativa) no mesmo equipo: lavar a via entre as drogas."},
+"Insulina":{sf:"S",sg:"?",rl:"N",note:"Infusão EV padrão em SF 0,9%, via exclusiva e bomba. Ringer NÃO como diluente de rotina."},
+"Heparina":{sf:"S",sg:"S",rl:"?",note:"Infusão em SF 0,9% ou SG 5%, via exclusiva e bomba. Ringer não confirmado como diluente de rotina."},
+"Vancomicina":{sf:"S",sg:"S",rl:"S",note:"Pode em SF 0,9%, SG 5% ou Ringer lactato, respeitando concentração (máx. cerca de 5 mg/mL) e tempo mínimo."},
+"Levetiracetam":{sf:"S",sg:"S",rl:"S",note:"Bula confirma SF 0,9%, SG 5% e Ringer lactato. Infusão de 15 min."},
+"Ocitocina":{sf:"S",sg:"S",rl:"S",note:"Bula/protocolo: SF 0,9% é o usual; SG 5% e Ringer lactato são compatíveis conforme apresentação. Em bomba na indução."},
+"Vincristina":{sf:"S",sg:"S",rl:"N",note:"Minibolsa em SF 0,9% ou SG 5% conforme protocolo. Ringer NÃO. Somente EV: intratecal é fatal."},
+"Cisplatina":{sf:"S",sg:"?",rl:"?",note:"Diluir em SF 0,9% com hidratação do protocolo. Não usar material com alumínio."},
+"Adenosina":{sf:"X",sg:"X",rl:"X",note:"Não diluir em nenhum soro: bolus EV rápido seguido de flush de 20 mL de SF 0,9% e elevar o braço."},
+"Atropina":{sf:"X",sg:"X",rl:"X",note:"Não diluir: EV direto rápido. Lenta ou dose baixa pode piorar a bradicardia."},
+"Etomidato":{sf:"X",sg:"X",rl:"X",note:"Não diluir: EV direto lento com via aérea e monitorização prontos."},
+"Verapamil":{sf:"X",sg:"X",rl:"X",note:"Não diluir para bolus: EV direto lento com ECG e PA monitorados."},
+"Metoprolol":{sf:"X",sg:"X",rl:"X",note:"Não diluir para bolus: EV direto lento fracionado, com PA, FC e ECG entre as doses."},
+"Glicose 50%":{sf:"X",sg:"X",rl:"X",note:"Não diluir em soro: EV direto lento em veia calibrosa, com flush de SF depois. Criança em geral usa glicose 10% conforme prescrição."},
+"Terlipressina":{sf:"X",sg:"X",rl:"X",note:"Reconstituir com o diluente próprio e aplicar EV lento sem diluir mais."},
+"Glucagon":{sf:"X",sg:"X",rl:"X",note:"Reconstituir com o diluente próprio; IM, SC ou EV lento sem diluir mais."},
+"Complexo protrombínico":{sf:"X",sg:"X",rl:"X",note:"Reconstituir com o diluente próprio e infundir sem diluir mais, na velocidade da bula."},
+"Levomepromazina":{sf:"X",sg:"X",rl:"X",note:"IM profundo sem diluir. EV não é via de rotina."},
+"Filgrastima":{sf:"?",sg:"S",rl:"?",note:"SC sem diluir é a via usual. EV somente diluída em SG 5% com albumina conforme bula/protocolo."},
+"Cloreto de potássio":{sf:"S",sg:"S",rl:"?",note:"Sempre diluir em SF 0,9% ou SG 5%, sempre em bomba, nunca bolus. Ringer não confirmado como diluente de rotina."},
+"Cloreto de sódio 20%":{sf:"N",rl:"N",note:"Nunca puro e nunca bolus. Diluir para a concentração-alvo da prescrição, em geral com SG 5% ou água para injetáveis, em bomba."}
+};
+function compatOf(d){
+ var dil=d[5],txt=dil+" "+d[12],ov=null;
+ for(var k in COMPAT_OV){if(d[0].indexOf(k)===0)ov=COMPAT_OV[k]}
+ var semDiluir=/N[ÃA]O DILUIR|IM EXCLUSIVO|SC EXCLUSIVO|N[ÃA]O EV|j[áa] vem dilu/i.test(dil+" "+d[9]);
+ var c={sf:"?",sg:"?",rl:"?",ad:"?",note:""};
+ if(/SF 0,9%|\bSF\b/.test(dil)&&!/flush/i.test(dil))c.sf="S";
+ if(/SG 5%|\bSG\b/.test(dil))c.sg="S";
+ if(/Ringer lactato/.test(dil))c.rl="S";
+ if(/SOMENTE SG|somente SG/i.test(txt))c.sf="N";
+ if(/SOMENTE SF|somente SF/i.test(txt))c.sg="N";
+ if(/[áa]gua para injet/i.test(d[4]))c.ad="S";
+ else if(/diluente pr[óo]prio/i.test(d[4]))c.ad="P";
+ else c.ad="X";
+ if(semDiluir && !/Ringer|SF 0,9%|SG 5%/.test(dil)){c.sf="X";c.sg="X";c.rl="X"}
+ if(/bolsa pronta|j[áa] vem dilu/i.test(d[3]+" "+dil)){c.sf="X";c.sg="X";c.rl="X";c.ad="X"}
+ if(ov){["sf","sg","rl","ad"].forEach(function(k){if(ov[k])c[k]=ov[k]});if(ov.note)c.note=ov.note}
+ if(!c.note){
+  if(c.rl==="?"&&c.sf!=="X")c.note="Ringer lactato não confirmado para esta droga neste guia: não usar sem conferir a bula da marca ou a farmácia.";
+  else if(c.sf==="X")c.note="Esta apresentação não se dilui em soro: seguir a via indicada na ficha.";
+  else c.note="Usar somente o diluente marcado SIM. Qualquer troca de diluente exige conferir bula da marca ou farmácia.";
+ }
+ return c;
+}
+function dilTile(nome,resp,sub){
+ var cls=resp==="S"?"sim":resp==="N"?"nao":resp==="?"?"duvida":"na";
+ var txt=resp==="S"?"✓ SIM":resp==="N"?"✕ NÃO":resp==="?"?"? NÃO CONFIRMADO":resp==="P"?"DILUENTE PRÓPRIO":"— NÃO SE APLICA";
+ return '<div class="dil '+cls+'"><span class="nome">'+nome+'</span><span class="resp">'+txt+'</span><span class="sub">'+sub+'</span></div>';
+}
+var RISCO_OV={
+"Vancomicina":"Correr rápido ou concentrada causa síndrome do homem vermelho (vermelhidão, coceira) e hipotensão. Se acontecer: pausar/reduzir, avisar médico e só retomar mais lento conforme orientação.",
+"Cloreto de potássio":"Bolus ou infusão rápida de potássio causa arritmia e parada cardíaca. Sempre diluído, sempre em bomba, com ECG e dupla checagem.",
+"Fosfato de potássio":"Contém potássio: rápido causa arritmia e parada. Sempre diluído, em bomba, monitorando ECG e eletrólitos.",
+"Gluconato de cálcio":"Rápido causa bradicardia, hipotensão e arritmia. Com pulso, lento e com monitor de ECG.",
+"Fenitoína":"Rápida causa hipotensão, bradicardia e arritmia. Respeitar mg/min, monitor de ECG/PA e via exclusiva em veia calibrosa.",
+"Dipirona":"EV rápida causa hipotensão. Fazer bem lento ou em infusão curta.",
+"Ácido tranexâmico":"EV rápido causa hipotensão. Respeitar 1 mL/min no direto ou infusão de 30–60 min.",
+"Clindamicina":"EV rápida pode causar hipotensão e parada. Respeitar mg/min e tempo mínimo.",
+"Ciprofloxacino":"Rápida causa hipotensão e flebite. Bolsa pronta em 60 min.",
+"Levofloxacino":"Rápida causa hipotensão. Respeitar 60–90 min conforme dose.",
+"Amiodarona":"Com pulso, rápida causa hipotensão e bradicardia. Na parada é bolus; com pulso é lenta e em bomba. Não confundir os dois cenários.",
+"Ocitocina":"Rápida causa hipotensão, taquicardia e hipertonia uterina, com sofrimento fetal. Indução sempre em bomba titulada.",
+"Vitamina K":"EV rápida pode causar reação anafilactoide, hipotensão e parada. Sempre diluída e lenta.",
+"Protamina":"Rápida causa hipotensão grave e bradicardia. Máx. 50 mg em 10 min, com monitor.",
+"Dexmedetomidina":"Bolus rápido causa bradicardia e hipotensão. Sem bolus: infusão titulada em bomba.",
+"Fentanila":"Rápida causa rigidez torácica e apneia. Bolus lento fracionado; infusão em bomba.",
+"Remifentanila":"Rápida causa rigidez torácica, bradicardia e apneia. Somente infusão em bomba, via exclusiva.",
+"Morfina":"Rápida aumenta depressão respiratória e hipotensão. Doses fracionadas lentas, reavaliando respiração e sedação.",
+"Midazolam":"Rápido causa depressão respiratória e hipotensão, sobretudo com opioide e em idoso. Fracionar lento e monitorar.",
+"Diazepam":"Rápido causa depressão respiratória e hipotensão. EV lento, sem diluir, com suporte ventilatório pronto.",
+"Propofol":"Rápido causa hipotensão e apneia. Titular em bomba com monitorização contínua.",
+"Nitroprussiato":"Rápido causa hipotensão grave. Começar baixo, titular em bomba e monitorar PA continuamente.",
+"Noradrenalina":"Bolus pela via causa pico hipertensivo e arritmia. Nunca bolus nem coleta pela via da vasoativa; titular em bomba.",
+"Adrenalina":"Fora da parada, bolus sem indicação causa hipertensão, arritmia e isquemia. Na parada é bolus programado; em infusão é bomba titulada.",
+"Adenosina":"Aqui o erro é o contrário: se for lenta, não funciona. Bolus em 1–2 segundos, flush imediato e elevar o braço, com ECG contínuo.",
+"Atropina":"Lenta ou em dose baixa pode piorar a bradicardia. EV direto rápido, sem diluir.",
+"Prometazina":"EV rápida e extravasamento lesam tecido e podem necrosar. IM é a via preferencial; EV só diluída, lenta e em veia calibrosa.",
+"Doxorrubicina":"O risco maior é extravasar: necrose tecidual. Confirmar retorno venoso e parar ao primeiro sinal de dor/edema.",
+"Vincristina":"Extravasamento necrosa e via errada mata: somente EV, em minibolsa rotulada, longe de material de punção lombar.",
+"Paclitaxel":"Rápida aumenta hipersensibilidade e hipotensão. Pré-medicação, material sem PVC, filtro e infusão em horas.",
+"Sulfato de magnésio":"Rápido causa hipotensão, perda de reflexos e depressão respiratória. Monitorar PA, reflexos e respiração; gluconato de cálcio disponível.",
+"Glicose 50%":"Muito irritante: extravasamento necrosa. Veia calibrosa, lento, flush depois e rechecar glicemia.",
+"Cloreto de sódio 20%":"Correção rápida do sódio pode causar desmielinização osmótica. Bomba, sódio seriado e protocolo.",
+"Imunoglobulina humana":"Rápida aumenta febre, calafrios, hipotensão e anafilaxia. Começar lento e subir por etapas da bula, com sinais vitais.",
+"Azitromicina":"Concentrada/rápida causa flebite intensa. 500 mg em 250 mL em 60 min.",
+"Claritromicina":"Concentrada/rápida lesa a veia. 500 mg em 250 mL em 60 min, veia calibrosa.",
+"Aciclovir":"Rápido/concentrado causa flebite e lesão renal. 60 min, hidratação conforme prescrição e ajuste renal."
+};
+function speedOf(d){
+ var t=d[7],nome=d[0],risco=null;
+ for(var k in RISCO_OV){if(nome.indexOf(k)===0)risco=RISCO_OV[k]}
+ var fast=/Adenosina|Atropina/.test(nome)||/bolus em 1|direto r[áa]pido/i.test(t);
+ var continua=/cont[íi]nua|titulad/i.test(t);
+ var lenta=/nunca bolus|bem lento|EV lento|direto lento|m[áa]x\.|pelo menos|≥|horas|60 min|30 min|15 min|infus[ãa]o/i.test(t);
+ var selo,cls="";
+ if(fast){selo="⚡ BOLUS RÁPIDO OBRIGATÓRIO";cls="fast"}
+ else if(continua){selo="⛔ NÃO correr rápido — infusão contínua em bomba"}
+ else if(/IM|SC/.test(t)&&!/EV/.test(t)){selo="Não é EV — respeitar a via indicada";cls="fast"}
+ else if(lenta){selo="⛔ NÃO correr rápido — respeitar o tempo mínimo"}
+ else{selo="Respeitar a velocidade indicada";cls="fast"}
+ if(!risco){
+  if(d[2]&&/infus/i.test(d[8]))risco="Velocidade errada nesta droga de alta vigilância causa efeito exagerado rápido (hipotensão, arritmia ou depressão respiratória conforme a droga). Programar em bomba e dupla checagem de dose, concentração e mL/h.";
+  else if(/antibi|micina|cilina|cef|penem|floxacino/i.test(nome))risco="Correr rápido aumenta flebite, dor local, náusea e reação à infusão. Respeitar volume e tempo mínimo; observar o local e sinais de alergia.";
+  else if(lenta||continua)risco="Correr mais rápido que o indicado aumenta hipotensão, flebite e reações à infusão. Se houver reação, pausar/reduzir e avisar o médico/enfermeiro.";
+  else risco="Administrar na velocidade indicada e observar o paciente nos primeiros minutos. Reação nova: pausar e avisar o médico/enfermeiro.";
+ }
+ return {selo:selo,cls:cls,risco:risco,fast:fast};
+}
+var REACT_OV={
+"Vancomicina":"Previsto: síndrome do homem vermelho se rápida/concentrada, flebite, nefrotoxicidade e ototoxicidade. Observar pele, PA, função renal e nível sérico; pausar/reduzir se vermelhidão intensa e avisar médico.",
+"Noradrenalina":"Previsto: hipertensão, arritmia, isquemia de extremidades e necrose se extravasar. Observar PAM, ECG, perfusão periférica e sítio da infusão o tempo todo.",
+"Adrenalina":"Previsto: taquicardia, hipertensão, arritmia, tremor, hiperglicemia e isquemia miocárdica. Monitorar ECG e PA; conferir concentração antes de cada dose.",
+"Amiodarona":"Previsto: hipotensão e bradicardia na infusão, flebite, QT longo; em uso prolongado, tireoide, pulmão, fígado e olhos. Monitorar PA/ECG e local da veia.",
+"Insulina":"Previsto: hipoglicemia e hipocalemia. Glicemia capilar seriada pelo protocolo, K+ acompanhado e dupla checagem UI x mL.",
+"Heparina":"Previsto: sangramento e trombocitopenia induzida por heparina. Observar sangramento, plaquetas e TTPA; protamina é o antídoto.",
+"Cloreto de potássio":"Previsto: arritmia se velocidade/concentração erradas, flebite e hipercalemia. ECG, K+ sérico e função renal acompanhados.",
+"Ocitocina":"Previsto: taquissistolia/hipertonia uterina, sofrimento fetal, hipotensão se rápida e intoxicação hídrica em infusão prolongada. Monitorar contrações, BCF, PA e balanço hídrico.",
+"Vincristina":"Previsto: constipação/íleo paralítico, neuropatia periférica, dor mandibular e SIADH. Observar evacuação e sintomas neurológicos. Intratecal é fatal.",
+"Doxorrubicina":"Previsto: urina vermelha, náusea/vômito, mucosite, mielossupressão e cardiotoxicidade cumulativa. Extravasamento necrosa: vigiar a veia.",
+"Cisplatina":"Previsto: vômitos intensos, lesão renal, perda auditiva, neuropatia e perda de Mg++/K+. Garantir hidratação/diurese e acompanhar creatinina e eletrólitos.",
+"Paclitaxel":"Previsto: hipersensibilidade grave, bradicardia/hipotensão, neuropatia e mielossupressão. Pré-medicação e vigilância estreita no início.",
+"Propofol":"Previsto: hipotensão, apneia, hipertrigliceridemia e síndrome de infusão prolongada. Monitorar PA/respiração e trocar equipo/frasco em até 12 h.",
+"Dexmedetomidina":"Previsto: bradicardia e hipotensão. Monitorar FC, PA e nível de sedação; reduzir/parar conforme prescrição se sintomático.",
+"Fenitoína":"Previsto: hipotensão/arritmia se rápida, nistagmo, ataxia e lesão tecidual se extravasar. Monitorar ECG/PA e veia calibrosa exclusiva.",
+"Dipirona":"Previsto: hipotensão se EV rápida, alergia e agranulocitose rara. Observar PA e sinais de alergia; febre/dor de garganta persistente deve ser avisada.",
+"Metoclopramida":"Previsto: inquietação, torcicolo e outros sintomas extrapiramidais, sobretudo em jovem. Observar movimentos involuntários e avisar médico.",
+"Bromoprida":"Previsto: inquietação e sintomas extrapiramidais. Observar movimentos involuntários, sobretudo em jovem/criança.",
+"Haloperidol":"Previsto: sintomas extrapiramidais, sedação, hipotensão e QT longo/torsades. ECG, K+ e Mg++ conforme prescrição.",
+"Ondansetrona":"Previsto: cefaleia, constipação e QT longo. Cuidado com outros fármacos que prolongam QT e com K+/Mg++ baixos.",
+"Furosemida":"Previsto: hipotensão, hipocalemia, hipomagnesemia e ototoxicidade se rápida/dose alta. Acompanhar PA, diurese e eletrólitos.",
+"Anfotericina B (convencional)":"Previsto: febre, calafrios, hipotensão, lesão renal, hipocalemia e hipomagnesemia. Pré-medicação/hidratação conforme prescrição e exames seriados.",
+"Anfotericina B lipossomal":"Previsto: febre/calafrios, hipotensão, lesão renal e perda de K+/Mg++ (menos que a convencional, mas existe). Monitorar PA, creatinina e eletrólitos.",
+"Aciclovir":"Previsto: flebite, lesão renal por cristalização e neurotoxicidade se acumular. Hidratar, infundir em 60 min e ajustar pela função renal.",
+"Ganciclovir":"Previsto: neutropenia, trombocitopenia e lesão renal. Hemograma e creatinina seriados; cuidado citotóxico no preparo.",
+"Colistina":"Previsto: lesão renal, parestesia, fraqueza e apneia por bloqueio neuromuscular. Monitorar creatinina, diurese e respiração.",
+"Daptomicina":"Previsto: dor/fraqueza muscular e rabdomiólise, pneumonia eosinofílica. Acompanhar CPK e avisar dor muscular nova ou falta de ar.",
+"Linezolida":"Previsto: queda de plaquetas/hemoglobina, neuropatia em uso prolongado e síndrome serotoninérgica. Hemograma seriado e revisão de antidepressivos.",
+"Imunoglobulina humana":"Previsto: febre, calafrios, cefaleia, hipotensão, anafilaxia, lesão renal e trombose. Sinais vitais por etapas, hidratação e diurese acompanhadas.",
+"Complexo protrombínico":"Previsto: trombose, alergia/anafilaxia e CIVD. Monitorar sinais vitais, sangramento e sinais de trombose.",
+"Tenecteplase":"Previsto: sangramento grave, inclusive intracraniano, e alergia. Vigilância neurológica e de sangramento; evitar punções desnecessárias.",
+"Enoxaparina":"Previsto: sangramento e hematoma no local. Observar sangramento, plaquetas e função renal.",
+"Fondaparinux":"Previsto: sangramento. Observar sangramento e função renal; sem antídoto específico de rotina.",
+"Rocurônio":"Previsto: paralisia prolongada, anafilaxia e taquicardia leve. Só com ventilação/sedação; monitorar bloqueio neuromuscular.",
+"Atracúrio":"Previsto: rubor e hipotensão por histamina se bolus rápido, paralisia prolongada. Só com ventilação/sedação.",
+"Cisatracúrio":"Previsto: paralisia prolongada e bradicardia/hipotensão incomuns. Só com ventilação/sedação e monitorização do bloqueio.",
+"Suxametônio":"Previsto: fasciculações, hipercalemia, bradicardia e hipertermia maligna. Suporte de via aérea e dantroleno disponíveis no CC.",
+"Etomidato":"Previsto: dor à injeção, mioclonia, náusea e supressão adrenal. Monitorar via aérea e PA.",
+"Cetamina":"Previsto: laringoespasmo, aumento de secreções, hipertensão/taquicardia e reação de emergência. Monitorar via aérea, respiração e PA.",
+"Midazolam":"Previsto: depressão respiratória e hipotensão, sobretudo com opioide. Monitorar respiração/sedação; flumazenil conforme protocolo.",
+"Fentanila":"Previsto: depressão respiratória, rigidez torácica se rápida, bradicardia e náusea. Monitorar respiração; naloxona disponível.",
+"Morfina":"Previsto: depressão respiratória, sedação, náusea, constipação e hipotensão. Reavaliar dor, sedação e respiração entre doses.",
+"Tramadol":"Previsto: náusea/vômito, tontura, convulsão e síndrome serotoninérgica. Observar sedação e interações com antidepressivos.",
+"Diazepam":"Previsto: depressão respiratória e hipotensão. Monitorar respiração e ter suporte ventilatório pronto.",
+"Clonazepam":"Previsto: depressão respiratória e sonolência prolongada. Monitorar respiração e nível de consciência.",
+"Levetiracetam":"Previsto: sonolência, tontura e irritabilidade/alteração de comportamento. Observar comportamento e ajustar pela função renal.",
+"Valproato":"Previsto: náusea, tremor, sonolência, lesão hepática, pancreatite e queda de plaquetas. Exames de fígado/plaquetas conforme prescrição.",
+"Ceftriaxona":"Previsto: alergia, diarreia, lama biliar e precipitação com cálcio. Não correr junto com Ringer/cálcio no mesmo equipo.",
+"Adenosina":"Previsto e breve: aperto no peito, falta de ar, rubor e sensação de morte iminente por segundos. Avisar o paciente antes e manter ECG contínuo.",
+"Atropina":"Previsto: boca seca, taquicardia, retenção urinária e confusão em idoso. Monitorar FC e ritmo.",
+"Bicarbonato":"Previsto: alcalose, hipernatremia, hipocalemia e queda do cálcio ionizado. Gasometria e eletrólitos acompanhados.",
+"Sulfato de magnésio":"Previsto: hipotensão, rubor, perda de reflexos e depressão respiratória em excesso. Monitorar PA, reflexos, respiração e diurese.",
+"Gluconato de cálcio":"Previsto: bradicardia/arritmia se rápido e necrose se extravasar. Monitor de ECG e veia calibrosa.",
+"Glicose 50%":"Previsto: flebite/necrose se extravasar e hiperglicemia rebote. Rechecar glicemia capilar após a dose.",
+"Prometazina":"Previsto: sedação, hipotensão, sintomas extrapiramidais e necrose tecidual se extravasar/intra-arterial. IM preferencial.",
+"Vitamina K":"Previsto: reação anafilactoide se EV rápida e rubor. Diluir e infundir lento, observando PA e pele.",
+"Protamina":"Previsto: hipotensão, bradicardia e anafilaxia. Infundir lento com monitor de PA/ECG."
+};
+function reactOf(d){
+ for(var k in REACT_OV){if(d[0].indexOf(k)===0)return REACT_OV[k]}
+ var n=d[0];
+ if(/cilina|cef|penem|micina|floxacino|clindamicina|metronidazol|azitromicina|claritromicina|tigeciclina|teicoplanina|aztreonam|sulfametoxazol/i.test(n))
+  return "Previsto: alergia (rash, urticária e, raramente, anafilaxia), flebite/dor local, náusea e diarreia. Observar os primeiros minutos e o local da veia; se reação alérgica, parar a infusão, manter acesso pérvio e chamar o médico. "+d[12];
+ if(d[1].indexOf("onco")>=0)
+  return "Previsto: náusea/vômito, mielossupressão e toxicidades específicas do protocolo. Preparo com EPI, dupla checagem e vigilância de extravasamento. "+d[12];
+ if(d[2])
+  return "Droga de alta vigilância: efeito exagerado pode aparecer rápido. Monitorar sinais vitais e o parâmetro-alvo da prescrição, com dupla checagem independente. "+d[12];
+ return "Observar o paciente nos primeiros minutos e o local da punção. Reação nova (rash, falta de ar, hipotensão, dor intensa no local): pausar, manter acesso e avisar o médico/enfermeiro. "+d[12];
+}
+function selosOf(d,c,sp){
+ var out=['<span class="selo '+(sp.fast?"green":"red")+'">'+sp.selo+'</span>'];
+ if(c.rl==="N")out.push('<span class="selo red">✕ Ringer NÃO</span>');
+ if(c.rl==="S")out.push('<span class="selo green">✓ Ringer pode</span>');
+ if(c.sf==="N")out.push('<span class="selo red">✕ SF 0,9% NÃO</span>');
+ if(c.sg==="N")out.push('<span class="selo red">✕ SG 5% NÃO</span>');
+ if(/OBRIGAT/.test(d[8]))out.push('<span class="selo amber">Bomba obrigatória</span>');
+ if(/exclusiv/i.test(d[9])&&!/n[ãa]o exclusiv/i.test(d[9]))out.push('<span class="selo amber">Acesso exclusivo</span>');
+ if(/vesicante|extravasamento necrosa|necrosa/i.test(d[12]))out.push('<span class="selo red">Vesicante — cuidado extravasamento</span>');
+ if(d[2])out.push('<span class="selo red">Alta vigilância — dupla checagem</span>');
+ return '<div class="selos">'+out.join("")+'</div>';
+}
+
+function openDrug(i){
+ curDrug=i;var d=DRUGS[i];
+ lastFocus=document.activeElement;
+ recents=[i].concat(recents.filter(function(x){return x!==i})).slice(0,6);
+ document.getElementById('sheetName').textContent=d[0];
+ document.getElementById('sheetBadges').innerHTML=badges(d);
+ var fav=document.getElementById('sheetFav');
+ fav.textContent=favs[i]?'★ Favoritada':'☆ Favoritar';
+ fav.classList.toggle('on',!!favs[i]);
+ var comp=compatOf(d),spd=speedOf(d);
+ document.getElementById('sheetBody').innerHTML=
+  selosOf(d,comp,spd)
+  +'<div class="conc-hero"><div class="k">Concentração final</div><div class="v">'+d[6]+'</div></div>'
+  +'<div class="ficha"><h3>Pode diluir em quê?</h3><div class="dil-grid">'
+  +dilTile("SF 0,9%<br>soro fisiológico",comp.sf,"diluição final")
+  +dilTile("SG 5%<br>soro glicosado",comp.sg,"diluição final")
+  +dilTile("Ringer lactato",comp.rl,"diluição final")
+  +dilTile("Água para injetáveis",comp.ad,comp.ad==="S"?"reconstituir o pó":comp.ad==="P"?"usar o da caixa":"não é volume final")
+  +'</div><p>'+comp.note+'</p></div>'
+  +'<div class="speed-hero '+spd.cls+'"><div class="k">Velocidade — em quanto tempo corre?</div><div class="v">'+d[7]+'</div><p><b>'+spd.selo+'.</b> '+spd.risco+'</p></div>'
+  +'<div class="ficha react"><h3>Reações adversas previstas — o que observar e fazer</h3><p>'+reactOf(d)+'</p></div>'
+  +'<div class="ficha pos"><h3>Posologia — dose usual de referência</h3><p>'+posologia(d)+'</p></div>'
+  +'<div class="ficha-grid">'
+  +'<div class="ficha"><h3>Apresentação</h3><p>'+d[3]+'</p></div>'
+  +'<div class="ficha"><h3>Reconstituição</h3><p>'+d[4]+'</p></div>'
+  +'</div>'
+  +'<div class="ficha"><h3>Diluição passo a passo</h3><ol>'
+  +'<li>Confira a <b>prescrição</b>: droga, dose em mg/UI/mcg, via, horário e paciente. Confira a <b>bula da marca</b> e o <b>protocolo do serviço</b>.</li>'
+  +'<li>Separe: <b>'+d[3]+'</b>. Reconstituição: <b>'+d[4]+'</b>.</li>'
+  +'<li>Diluição final: <b>'+d[5]+'</b>.</li>'
+  +'<li>Confira a conta da concentração final: <b>'+d[6]+'</b>. Retire do frasco o volume das ampolas quando for completar volume final.</li>'
+  +'<li>Rotule bolsa/seringa: droga, concentração, diluente, data/hora do preparo e quem preparou.'+(d[2]?' <b>Dupla checagem independente</b> antes de administrar.':'')+'</li>'
+  +'</ol></div>'
+  +'<div class="ficha-grid">'
+  +'<div class="ficha"><h3>Via e tempo / velocidade</h3><p>'+d[7]+'</p></div>'
+  +'<div class="ficha"><h3>Bomba infusora?</h3><p>'+bombaTxt(d)+'</p></div>'
+  +'<div class="ficha"><h3>Acesso venoso exclusivo?</h3><p>'+acessoTxt(d)+'</p></div>'
+  +'<div class="ficha"><h3>Calibre do cateter</h3><p>'+d[10]+'</p></div>'
+  +'<div class="ficha"><h3>Estabilidade após diluir</h3><p>'+d[11]+'</p></div>'
+  +'<div class="ficha"><h3>Confira antes de administrar</h3><p>Prescrição + bula da marca + protocolo do serviço'+(d[2]?' + <b>dupla checagem</b>':'')+'. Na dúvida, pare e chame o enfermeiro/farmacêutico.</p></div>'
+  +'</div>'
+  +'<div class="ficha alertbox"><h3>⚠ Incompatibilidades, alertas e o que monitorar</h3><p>'+d[12]+'</p></div>'
+  +'<div class="sheet-actions"><button class="primary" id="sheetBack2">← Voltar para a lista</button><button class="ghost" id="sheetCalc">Abrir a calculadora</button></div>';
+ document.getElementById('sheet').classList.add('open');
+ document.body.style.overflow='hidden';
+ document.querySelector('.sheet-inner').scrollTop=0;
+ document.getElementById('sheetBack2').onclick=closeDrug;
+ document.getElementById('sheetCalc').onclick=function(){closeDrug();goTab('calc')};
+ renderHome();
+ document.getElementById('sheetBack').focus();
+}
+function closeDrug(){
+ document.getElementById('sheet').classList.remove('open');
+ document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.getElementById('sheetBack').onclick=closeDrug;
+document.getElementById('sheetFav').onclick=function(){
+ if(curDrug<0)return;
+ if(favs[curDrug])delete favs[curDrug];else favs[curDrug]=1;
+ this.textContent=favs[curDrug]?'★ Favoritada':'☆ Favoritar';
+ this.classList.toggle('on',!!favs[curDrug]);
+ renderHome();
+};
+document.getElementById('sheet').addEventListener('click',function(e){if(e.target===this)closeDrug()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrug()});
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-drug]'):null;
+ if(b){openDrug(Number(b.getAttribute('data-drug')));return}
+ var g=e.target.closest?e.target.closest('[data-goto]'):null;
+ if(g)goTab(g.getAttribute('data-goto'));
+});
+var qHome=document.getElementById('qHome'),homeResults=document.getElementById('homeResults');
+function homeSearch(){
+ var term=norm(qHome.value.trim());
+ if(!term){homeResults.innerHTML='';return}
+ var hits=[];
+ DRUGS.forEach(function(d,i){if(norm(d[0]).indexOf(term)>=0)hits.push(i)});
+ homeResults.innerHTML=hits.length?hits.slice(0,8).map(function(i){
+   return '<button data-drug="'+i+'">'+DRUGS[i][0]+'<small>'+DRUGS[i][6]+' — toque para abrir a ficha</small></button>';
+ }).join(''):'<p class="empty-note">Nenhum medicamento encontrado. Confira a grafia.</p>';
+ return hits;
+}
+qHome.addEventListener('input',homeSearch);
+qHome.addEventListener('keydown',function(e){
+ if(e.key==='Enter'){var hits=homeSearch();if(hits&&hits.length)openDrug(hits[0])}
+});
+var letters=[];DRUGS.forEach(function(d){var ch=norm(d[0]).charAt(0);if(letters.indexOf(ch)<0)letters.push(ch)});letters.sort();
+var L=document.getElementById('letters');
+letters.forEach(function(ch){var b=document.createElement('button');b.textContent=ch.toUpperCase();b.onclick=function(){curLetter=(curLetter===ch?'':ch);Array.prototype.forEach.call(L.children,function(x){x.classList.remove('on')});if(curLetter)b.classList.add('on');render()};L.appendChild(b)});
+q.addEventListener('input',render);
+document.getElementById('filters').addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;curFilter=e.target.getAttribute('data-f');Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});e.target.classList.add('on');render()});
+function goTab(t){
+ Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.toggle('on',x.getAttribute('data-tab')===t)});
+ Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===t)});
+ window.scrollTo(0,0);
+}
+document.querySelector('nav').addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;goTab(e.target.getAttribute('data-tab'))});
+function num(id){var v=parseFloat(document.getElementById(id).value.replace(',','.'));return isNaN(v)?null:v}
+function fmt(x,d){return x.toLocaleString('pt-BR',{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0})}
+function calc(){
+ var mg=num('c1mg'),ml=num('c1ml');
+ document.getElementById('r1').innerHTML=(mg&&ml)?fmt(mg/ml,3)+' mg/mL<small>'+fmt(mg)+' mg em '+fmt(ml)+' mL</small>':'—';
+ var dose=num('c2dose'),conc=num('c2conc');
+ document.getElementById('r2').innerHTML=(dose&&conc)?'Aspirar '+fmt(dose/conc,2)+' mL<small>'+fmt(dose)+' mg ÷ '+fmt(conc)+' mg/mL</small>':'—';
+ var d3=num('c3dose'),p3=num('c3peso'),c3=num('c3conc');
+ document.getElementById('r3').innerHTML=(d3&&p3&&c3)?'Programar '+fmt(d3*p3*60/c3,1)+' mL/h<small>'+fmt(d3,3)+' mcg/kg/min × '+fmt(p3)+' kg × 60 ÷ '+fmt(c3)+' mcg/mL</small>':'—';
+ var vol=num('c4vol'),h=num('c4h');
+ document.getElementById('r4').innerHTML=(vol&&h)?fmt(vol/h,1)+' mL/h · '+fmt(vol/(h*3),0)+' gotas/min · '+fmt(vol/h,0)+' microgotas/min<small>Equipo de 20 gotas/mL e microgotas de 60/mL</small>':'—';
+ var peso=num('peso'),pr=document.getElementById('pedResult');
+ if(peso&&peso>0){
+  var adr=Math.min(0.01*peso,1),amio=Math.min(5*peso,300),ade1=Math.min(0.1*peso,6),ade2=Math.min(0.2*peso,12),atro=Math.min(0.02*peso,0.5);
+  pr.innerHTML='Para '+fmt(peso,1)+' kg:<small>'
+  +'• <b>Adrenalina parada:</b> '+fmt(adr,2)+' mg = '+fmt(adr*10,1)+' mL de 0,1 mg/mL, a cada 3–5 min<br>'
+  +'• <b>Amiodarona parada:</b> '+fmt(amio,0)+' mg EV/IO<br>'
+  +'• <b>Adenosina TSV:</b> '+fmt(ade1,1)+' mg → depois '+fmt(ade2,1)+' mg, bolus rápido + flush<br>'
+  +'• <b>Atropina:</b> '+fmt(atro,2)+' mg EV/IO direto<br>'
+  +'• <b>SF 0,9% bolus (se prescrito):</b> '+fmt(10*peso,0)+'–'+fmt(20*peso,0)+' mL, reavaliando</small>';
+ } else pr.textContent='Digite o peso para ver as doses.';
+}
+['c1mg','c1ml','c2dose','c2conc','c3dose','c3peso','c3conc','c4vol','c4h','peso'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+renderAreas();render();renderHome();calc();
+</script>
+</body>
+</html>
